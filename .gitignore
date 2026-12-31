@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+test-results/
+.env*
+*.pem
+*.key
+*.log
+*.c3p*
+*.c3proj*
+*.gz
+*.zip
+.DS_Store

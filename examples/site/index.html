@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meet Unicode · EmpireAbat Core</title>
+    <link rel="stylesheet" href="lesson.css">
+    <script src="lesson.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong class="brand">EmpireAbat Core</strong>
+        <nav aria-label="Lesson sections">
+          <a href="#card">Flashcard</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#lab">Character lab</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Meet Unicode</h1>
+      <p class="intro">Explore how computers tell letters apart, even when they look alike.</p>
+
+      <section id="card" aria-labelledby="card-title">
+        <div class="lesson">
+          <h2 id="card-title"><span>01</span> Flashcard</h2>
+          <p class="question">Are these two letters the same character?</p>
+          <p id="answer" hidden>
+            No. The Latin A has code point <code>U+0041</code>.
+            The Cyrillic А has code point <code>U+0410</code>.
+          </p>
+          <button id="reveal" type="button" aria-expanded="false" aria-controls="answer">
+            Show answer
+          </button>
+        </div>
+        <div class="illustration" aria-label="Letters to compare" role="group">
+          <div class="tile"><b>A</b>Latin</div>
+          <div class="tile"><b>А</b>Cyrillic</div>
+        </div>
+      </section>
+
+      <section id="quiz" aria-labelledby="quiz-title">
+        <h2 id="quiz-title"><span>02</span> Quiz</h2>
+        <p id="prompt">What does Unicode call the number assigned to a character?</p>
+        <div class="choices" role="group" aria-labelledby="prompt">
+          <button type="button" aria-pressed="false">A font</button>
+          <button type="button" aria-pressed="false" data-correct>A code point</button>
+          <button type="button" aria-pressed="false">A keyboard shortcut</button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </section>
+
+      <section id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title"><span>03</span> Character lab</h2>
+        <p>Choose a letter to see its Unicode code point and name.</p>
+        <div id="letters" role="group" aria-label="Characters"></div>
+        <div class="readout" role="status">
+          <code id="point"></code>
+          <strong id="name"></strong>
+          <p id="note">Loading the local character list…</p>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to try the interactive examples.</noscript>
+    </main>
+  </body>
+</html>

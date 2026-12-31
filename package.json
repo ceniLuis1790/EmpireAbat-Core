@@ -1,0 +1,22 @@
+{
+  "name": "empireabat-core",
+  "version": "0.1.0",
+  "description": "Serve a small offline lesson on IPv4 loopback from an explicit list of local files.",
+  "private": true,
+  "license": "MIT",
+  "author": "ceniLuis1790",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node examples/start.js",
+    "test": "node --test tests/core.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "test:release": "node --test tests/release.test.js",
+    "check": "node scripts/check.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

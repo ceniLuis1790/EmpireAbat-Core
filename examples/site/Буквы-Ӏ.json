@@ -1,0 +1,26 @@
+[
+  {
+    "letter": "Ӏ",
+    "script": "Cyrillic",
+    "name": "Cyrillic letter palochka",
+    "note": "The Chechen alphabet uses this letter. Compare it with the Latin I."
+  },
+  {
+    "letter": "I",
+    "script": "Latin",
+    "name": "Latin capital letter I",
+    "note": "This letter can look like Ӏ in some fonts. Each has its own code point."
+  },
+  {
+    "letter": "А",
+    "script": "Cyrillic",
+    "name": "Cyrillic capital letter A",
+    "note": "Compare this letter with its Latin lookalike. The shapes match in many fonts."
+  },
+  {
+    "letter": "A",
+    "script": "Latin",
+    "name": "Latin capital letter A",
+    "note": "This is the first letter of the Latin alphabet. Its code point is 65 in decimal."
+  }
+]
