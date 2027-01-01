@@ -103,7 +103,10 @@ test("local lesson in " + engine, { timeout: 60_000 }, async t => {
     await button("Arabic letter ain").tap();
     assert.equal(await page.locator("#point").textContent(), "U+0639");
     await button("Show answer").press("Enter");
-    await page.locator("#language").click();
+    const switcher = page.locator("#language");
+    assert.ok((await switcher.getAttribute("aria-label")).startsWith((await switcher.innerText()).trim()));
+    await button("RU — переключить на русский").click();
+    assert.ok((await switcher.getAttribute("aria-label")).startsWith((await switcher.innerText()).trim()));
     assert.equal(await page.locator("html").getAttribute("lang"), "ru");
     assert.equal(await button("Арабская буква айн").getAttribute("aria-pressed"), "true");
     assert.equal(await button("Скрыть ответ").getAttribute("aria-expanded"), "true");
@@ -115,7 +118,7 @@ test("local lesson in " + engine, { timeout: 60_000 }, async t => {
         nodes.filter(node => node.offsetWidth < 44 || node.offsetHeight < 44).map(node => node.outerHTML));
       assert.deepEqual(small, [], "touch target below 44px at " + width);
     }
-    await button("Switch to English").press("Enter");
+    await button("EN — Switch to English").press("Enter");
     assert.equal(await button("Hide answer").getAttribute("aria-expanded"), "true");
     assert.equal(await page.locator(".static-message").isVisible(), false);
   });

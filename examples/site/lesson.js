@@ -121,7 +121,7 @@ language.addEventListener("click", () => {
   document.title = russian
     ? "Знакомство с Юникодом · EmpireAbat Core" : "Meet Unicode · EmpireAbat Core";
   language.lang = russian ? "en" : "ru";
-  language.setAttribute("aria-label", translate("Переключить на русский", "Switch to English"));
+  language.setAttribute("aria-label", translate("RU — переключить на русский", "EN — Switch to English"));
   language.lastElementChild.textContent = translate("RU", "EN");
   for (const [node, en] of labels) node.textContent = translate(en, node.dataset.ru);
   showAnswer();
