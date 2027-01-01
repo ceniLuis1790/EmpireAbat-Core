@@ -44,7 +44,7 @@ node bin/empireabat-core.js --root lesson --file index.html --file show.js --fil
 
 ## Как сообщить об ошибке
 
-В [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) укажите версии Core и Node.js, операционную систему, браузер, минимальные шаги на вымышленных данных, ожидаемый и фактический результат. О возможной уязвимости сообщите конфиденциально по [инструкции](SECURITY.md). Отзыв об удобстве можно оставить в [обсуждении № 3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
+В [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) укажите версии Core и Node.js, операционную систему, браузер, минимальные шаги на вымышленных данных, ожидаемый и фактический результат. О возможной уязвимости сообщите конфиденциально по [инструкции](SECURITY.md). Для отзыва используйте [анкету](docs/FEEDBACK.md). Оставить его можно в [обсуждении № 3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
 
 ## Сопровождение
 

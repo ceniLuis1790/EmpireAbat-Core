@@ -1,4 +1,5 @@
 .gitattributes
+.github/ISSUE_TEMPLATE/adoption.md
 .github/ISSUE_TEMPLATE/bug.md
 .github/ISSUE_TEMPLATE/feature.md
 .github/dependabot.yml
@@ -20,6 +21,7 @@ bin/empireabat-core.js
 docs/ADOPTION.md
 docs/API.md
 docs/ARCHITECTURE.md
+docs/FEEDBACK.md
 docs/INSTALL.md
 docs/INTEGRATION.md
 docs/LESSONS.md

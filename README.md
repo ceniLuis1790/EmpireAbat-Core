@@ -44,7 +44,7 @@ The [integration guide](docs/INTEGRATION.md) shows how to embed the server in a 
 
 ## Report a bug
 
-Open [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) with the Core and Node versions, operating system, browser, minimal steps using invented content, expected result and actual result. For suspected vulnerabilities use the private channel in [SECURITY.md](SECURITY.md). For usability feedback, see [issue #3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
+Open [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) with the Core and Node versions, operating system, browser, minimal steps using invented content, expected result and actual result. For suspected vulnerabilities use the private channel in [SECURITY.md](SECURITY.md). For usability feedback, use the [trial guide](docs/FEEDBACK.md) and see [issue #3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
 
 ## Maintainer
 

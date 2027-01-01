@@ -1,18 +1,23 @@
 ---
-name: Bug report
-about: Reproduce a problem using a small invented lesson
+name: Bug report / Ошибка
+about: Reproduce a problem using an invented lesson / Опишите ошибку на вымышленном уроке
 ---
 
-For confidential reports follow SECURITY.md. Omit private files and identities.
+For confidential reports follow SECURITY.md. Do not share personal data,
+private assets, local usernames, credentials or sensitive logs.
+Об уязвимостях сообщайте приватно. Не включайте данные учеников и закрытые файлы.
 
-## Version and environment
+## Environment / Среда
 
-Core version, Node version, operating system and browser.
+Core version or commit, Node version, OS, browser and installation method.
+Версия или коммит, Node.js, ОС, браузер и способ установки.
 
-## Reproduction
+## Minimal steps / Как повторить
 
-List the files involved and steps using invented content.
+List the commands and exact filenames using invented data. State if offline.
+Укажите команды, точные имена вымышленных файлов и наличие сети.
 
-## Expected and observed results
+## Expected and observed / Ожидание и результат
 
-Include the status code or message and whether offline use was affected.
+Describe the expected response, actual response and a redacted error message.
+Что ожидалось, что произошло и какая ошибка появилась? Удалите личные данные.
