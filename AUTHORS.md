@@ -9,10 +9,19 @@ The maintainer is responsible for review and release decisions.
 The initial server and tests derive from the two MIT files in the local RC1
 candidate, [server.js](https://github.com/ceniLuis1790/EmpireAbat/blob/9d8fa2e/abat-web/core/server.js)
 and [core.test.js](https://github.com/ceniLuis1790/EmpireAbat/blob/9d8fa2e/tests/server/core.test.js).
-The [MIT notice](LICENSE) is preserved. The standalone code, lesson examples
-and documentation are covered by the same license.
+The [MIT notice](LICENSE) is preserved. MIT covers the standalone Core and
+Desktop code, their original sample exercises, original illustrations and
+documentation here.
 
-Node.js, Playwright, browsers, operating system fonts and packaging utilities
-are external tools. The archives do not redistribute those tools. Playwright
-and playwright-core are development packages under Apache-2.0. See their
-installed notices when distributing third-party dependencies separately.
+The maintainer is also the developer of the earlier Abat textbook and author
+of its original teaching materials. All rights in those materials are
+reserved by their author. This repository grants no license to the textbook,
+Construct projects, recordings, third-party resources, materials from other
+platforms or lessons a user imports. Check the rights to each item separately.
+
+Core source archives and the npm package contain no bundled runtime.
+Playwright and playwright-core are development tools under Apache-2.0.
+Desktop binaries include an unmodified official Node.js runtime, compiler
+support code and, for the installer and single-file edition, NSIS components.
+Their respective notices accompany each build in the notices folder. The
+browser, system codecs and fonts remain external.

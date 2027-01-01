@@ -1,0 +1,32 @@
+EmpireAbat Core Desktop 0.1.0-preview.1 for Windows x64
+Component notices / Состав и условия распространения
+
+1. EmpireAbat Core 0.3.0 candidate, Desktop, launcher, installer script,
+original lesson examples and artwork. Copyright (c) 2026 ceniLuis1790.
+MIT. See LICENSE and AUTHORS.md in the application folder.
+
+2. Node.js v24.24.0 win-x64, unmodified official runtime/node.exe.
+See notices/Node.txt for full upstream terms for Node.js and all included
+libraries, including V8, ICU and OpenSSL. No npm CLI or node_modules ship.
+https://nodejs.org/dist/v24.24.0/
+
+3. NSIS 3.11 for the installer, uninstaller and portable wrapper.
+NSIS contributors, zlib license. The unmodified LZMA module uses the
+Common Public License 1.0 with the NSIS linking exception. See notices/NSIS.txt.
+The installer uses stock Modern UI components. No custom downloaded plug-ins.
+
+4. MinGW-w64 12.0.0 runtime/startup code and GCC 14.2 support libraries linked
+into the launcher. See notices/MinGW-w64.txt for applicable ZPL, public domain
+and other terms and notices/GCC-runtime.txt for the GCC Runtime Library
+Exception 3.1 and component terms. These Debian copyright files also cover
+parts of the build tools that are not distributed with this app.
+
+5. Windows system libraries, browser, local codecs and system fonts are
+provided by the operating system or user. They are not redistributed.
+
+Лицензия MIT действует для собственного кода и открытых примеров Core.
+Для Node.js, загрузчика NSIS и частей компилятора действуют их собственные
+условия в папке notices. Полные исходные уведомления приложены без изменений.
+Учебник «Абат», проекты Construct, материалы онлайн-платформ, сторонние
+шрифты, частные записи и импортированные пользователями уроки в сборку
+не входят. Импорт не меняет прав на материалы.

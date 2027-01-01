@@ -3,6 +3,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { chromium, firefox, webkit } from "playwright";
@@ -148,7 +149,8 @@ test("local lesson in " + engine, { timeout: 60_000 }, async t => {
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
 });
 
-test("static Pages directory works under a subpath without any Node backend", async t => {
+const live = process.argv.includes("--verify-pages");
+test(live ? "published Pages in " + engine : "static Pages directory works under a subpath without any Node backend", async t => {
   execFileSync(process.execPath, ["scripts/demo.mjs"]);
   const directory = new URL("../dist/pages/", import.meta.url);
   assert.deepEqual((await fs.readdir(directory)).sort(), [...lesson.files].sort());
@@ -158,22 +160,37 @@ test("static Pages directory works under a subpath without any Node backend", as
   t.after(() => browser.close());
   const page = await browser.newPage({ serviceWorkers: "block", viewport: { width: 375, height: 760 } });
   page.setDefaultTimeout(5000);
-  const base = "https://example.invalid/EmpireAbat-Core/";
+  const base = live ? "https://ceniluis1790.github.io/EmpireAbat-Core/" : "https://example.invalid/EmpireAbat-Core/";
   const served = new Set();
   const unexpected = [];
   page.on("pageerror", e => unexpected.push(e.message));
-  // Fulfil only these four static paths in memory. No real hostname is contacted.
+  page.on("console", message => {
+    if (message.type() === "error") unexpected.push(message.text());
+  });
+  // Offline by default. Live mode requests only the four public demo files.
+  // Never run a remote script that differs from the reviewed local build.
   await page.route("**/*", async route => {
     const url = route.request().url();
     const file = decodeURIComponent(url.slice(base.length)) || "index.html";
-    if (!url.startsWith(base) || !lesson.files.includes(file)) {
+    if (!url.startsWith(base) || !lesson.files.includes(file) || route.request().method() !== "GET") {
       unexpected.push(url);
       return route.abort();
     }
     served.add(file);
+    const body = await fs.readFile(new URL(file, directory));
+    if (live) {
+      const response = await route.fetch({ maxRedirects: 0, timeout: 15000 });
+      const received = await response.body();
+      console.log(file, response.status(), createHash("sha256").update(received).digest("hex"));
+      if (response.status() !== 200 || !received.equals(body)) {
+        unexpected.push("Unverified public copy of " + file);
+        return route.abort();
+      }
+      return route.fulfill({ response });
+    }
     const type = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json" };
     await route.fulfill({
-      body: await fs.readFile(new URL(file, directory)),
+      body,
       contentType: type[file.split(".").pop()] + "; charset=utf-8"
     });
   });

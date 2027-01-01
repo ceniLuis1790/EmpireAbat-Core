@@ -54,7 +54,7 @@ test("inspect, install, run and remove the offline npm artifact in a clean consu
     }
     assert.deepEqual(JSON.parse(run(cwd, process.execPath, ["-e",
       'console.log(JSON.stringify(Object.keys(require("empireabat-core")).sort()))'])),
-    ["createStaticServer", "listenLesson"]);
+    ["createStaticHandler", "createStaticServer", "listenLesson"]);
     const cli = path.join(cwd, "node_modules/.bin", pkg.name);
     assert.equal(run(cwd, cli, ["--version"]), pkg.version);
     assert.match(run(cwd, cli, ["--help"]), /--file/);

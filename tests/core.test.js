@@ -188,3 +188,31 @@ test("serve the bundled example assets with their intended MIME types", async t 
     assert.ok(result.body.length > 0);
   }
 });
+
+test("composed handler keeps the file list and loopback checks with opt-in local media", async t => {
+  const { createStaticHandler } = require("..");
+  const opts = { root: await tree(t), files: ["index.html"] };
+  assert.throws(() => createStaticHandler({ ...opts, localMediaBlobs: "yes" }), TypeError);
+  const lesson = createStaticHandler({ ...opts, localMediaBlobs: true });
+  const server = http.createServer((req, res) => {
+    if (req.url === "/health") return res.end("up");
+    return lesson(req, res);
+  });
+  t.after(() => server.close());
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  assert.equal((await request(server, "/health")).body.toString(), "up");
+  assert.equal((await request(server, "/notes.txt")).status, 404);
+  const result = await request(server, "/");
+  assert.equal(result.status, 200);
+  assert.match(result.headers["content-security-policy"], /media-src 'self' blob:/);
+  assert.match(result.headers["content-security-policy"], /script-src 'self';/);
+  const regular = await start(t);
+  assert.doesNotMatch((await regular.get("/")).headers["content-security-policy"], /blob:/);
+  for (const address of ["localAddress", "remoteAddress"]) {
+    const socket = { localAddress: "127.0.0.1", remoteAddress: "127.0.0.1", [address]: "192.0.2.10" };
+    let code;
+    await lesson({ socket }, { setHeader() {}, writeHead(n) { code = n; }, end() {} });
+    assert.equal(code, 403);
+  }
+});
