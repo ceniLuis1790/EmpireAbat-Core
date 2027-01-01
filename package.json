@@ -42,7 +42,8 @@
     "README.ru.md",
     "SECURITY.md",
     "docs/API.md",
-    "docs/INSTALL.md"
+    "docs/INSTALL.md",
+    "docs/INTEGRATION.md"
   ],
   "engines": {
     "node": ">=22"

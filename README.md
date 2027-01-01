@@ -1,62 +1,61 @@
 # EmpireAbat Core
 
-[По-русски](README.ru.md) · [Lesson guide](docs/LESSONS.md) · [API](docs/API.md) · [Security](SECURITY.md)
+EmpireAbat Core serves a small interactive lesson from an explicit list of files on the learner’s own computer.
 
-Open a small interactive lesson on the same computer that stores it. A teacher
-can take a folder to a classroom with unreliable internet. A developer can use
-local JSON and browser modules over HTTP while keeping notes and answer drafts
-outside the list of served files.
+[Русская версия](README.ru.md) · [Installation](docs/INSTALL.md) · [API](docs/API.md) · [Releases](https://github.com/ceniLuis1790/EmpireAbat-Core/releases)
 
-## Try it
+## What it does
 
-1. Install Node.js 24 and extract a [release](https://github.com/ceniLuis1790/EmpireAbat-Core/releases)
-   or check out this repository. Open a terminal in its root directory.
-2. Run `node examples/start.js`. No package install is needed.
-3. Open the **printed** address in your browser. The port varies. Stop with Ctrl+C.
+A teacher can prepare an HTML activity, copy it to a laptop and open it in a browser. A developer can run the included [Unicode lesson](examples/site/index.html) or select a different folder and list each file the browser may request. Core uses Node.js built-ins. The included lesson makes no external requests during play.
 
-The three original [activities](examples/site/index.html) share one page.
-Reveal the answer on a flashcard, retry a multiple-choice question and explore
-Unicode characters from a local JSON file. Compare the Cyrillic palochka Ӏ
-(U+04C0), used in Chechen, with Latin I (U+0049). These examples illustrate
-the API. We have no verified independent deployments to report.
+## The problem it solves
 
-## Serve a lesson of your own
+Opening an HTML file directly can prevent a browser from reading local JSON. Core gives the lesson a local HTTP address so its scripts, data, captions and media work together. Exact Unicode names preserve distinctions such as Cyrillic Ӏ and Latin I. Once the files and runtime are on the device, a self-contained lesson works without internet access.
 
-Create `lesson/index.html` in your copy of Core. Save this as `start.cjs` next
-to `package.json`, then run `node start.cjs`.
+Only use small, trusted lessons. Keep the folder unchanged while serving. Other programs on the computer can read listed files. Leave private notes and student information out of the lesson. [Security limits](SECURITY.md)
 
-```js
-const { listenLesson } = require("./src/server.js");
-const path = require("node:path");
+## Quick start
 
-listenLesson({
-  root: path.join(__dirname, "lesson"),
-  files: ["index.html"]
-}).then(server => console.log("http://127.0.0.1:" + server.address().port + "/"));
+1. Install Node.js 24 (minimum 22). Download and extract a [source ZIP](https://github.com/ceniLuis1790/EmpireAbat-Core/releases), or use **Code → Download ZIP** on this branch.
+2. Open a terminal in the folder containing `package.json` and run
+
+   ```sh
+   node examples/start.js
+   ```
+
+3. Open the complete `http://127.0.0.1:…/` address printed in the terminal on **this computer**. Select **Show answer**. Stop the server with **Ctrl+C**.
+
+No package install or build is required. This command works with v0.1.0 too. The CLI below requires the 0.2.0 source. The [npm instructions](docs/INSTALL.md) distinguish a local package from a registry release.
+
+## Who uses this and why it matters
+
+The only confirmed use of the standalone server is the [example lesson maintained here](examples/start.js). The [first release](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0) includes three activities. Learners can compare letters, reveal an answer and retry a quiz without a connection. [Browser tests](tests/browser.mjs) exercise these interactions. The [EmpireAbat textbook](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/abat-web/server.js) uses its own earlier server. The [evidence log](docs/ADOPTION.md) records no verified independent deployments or learner counts. [ceniLuis1790](AUTHORS.md) maintains Core, reviews changes and decides what to release. If maintenance stops, changes in [Node.js or browsers](.github/workflows/checks.yml) could leave teachers without a tested way to run their lessons offline.
+
+## Examples and integration
+
+Start the [three activities](examples/site/lesson.js) on a fixed port, or serve a [lesson of your own](docs/LESSONS.md) after creating its three files. Run one command at a time from the source directory.
+
+```sh
+node bin/empireabat-core.js --port 4173
+node bin/empireabat-core.js --root lesson --file index.html --file show.js --file ответ.json
 ```
 
-Add each stylesheet, external script and data file to the list by its exact
-relative name. See [the complete example](examples/start.js) and
-[installation guide](docs/INSTALL.md). The server uses Node built-ins only.
-The development dependency Playwright is for browser tests.
+The [integration guide](docs/INTEGRATION.md) shows how to embed the server in a Node application. The [static demo build](docs/INTEGRATION.md#static-demo) runs the activities in a browser. Static hosting provides no Core server or local file restrictions.
 
-## Scope
+## Report a bug
 
-- IPv4 loopback only. No account, telemetry, database, external fonts or cloud service.
-- Small, trusted, read-only lessons. Files are read into memory. Other local
-  processes can request listed files. Keep personal data and secrets elsewhere.
-- Use an external JavaScript file. The default policy blocks inline scripts.
-  See [architecture and trust boundaries](docs/ARCHITECTURE.md).
-- This standalone MIT project grew from the local server in
-  [EmpireAbat](https://github.com/ceniLuis1790/EmpireAbat). The textbook
-  still uses Construct. This repository contains no textbook content, engine,
-  fonts, recordings or Android package. Your own lessons retain their own terms.
+Open [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) with the Core and Node versions, operating system, browser, minimal steps using invented content, expected result and actual result. For suspected vulnerabilities use the private channel in [SECURITY.md](SECURITY.md). For usability feedback, see [issue #3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
 
-## Develop
+## Maintainer
 
-`npm test` runs the server suite without downloading packages. See
-[Contributing](CONTRIBUTING.md) for Chromium, formatting, platform checks and
-release verification. Report ordinary bugs through the issue template and
-read [Security](SECURITY.md) before reporting anything sensitive.
+[ceniLuis1790](AUTHORS.md) is the developer and primary maintainer. The [contribution process](CONTRIBUTING.md) covers bug review, testing and change review. The maintainer decides the [roadmap](ROADMAP.md) and approves [releases](docs/RELEASE.md).
 
-[MIT](LICENSE) · [Authors](AUTHORS.md) · [Changes](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+## License
+
+[MIT](LICENSE) covers Core and its original examples. Keep the copyright and permission notice. Your own lessons retain their terms. Core grants no rights to the [Abat textbook](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/LICENSE), its artwork, recordings, private Construct projects, the engine or third-party components.
+
+## Resources
+
+- [Russian README](README.ru.md) · [Installation and upgrades](docs/INSTALL.md) · [API reference](docs/API.md)
+- [Lesson guide](docs/LESSONS.md) · [Testing](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md)
+- [Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) · [Releases](https://github.com/ceniLuis1790/EmpireAbat-Core/releases) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

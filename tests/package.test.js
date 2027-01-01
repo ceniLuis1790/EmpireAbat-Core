@@ -17,7 +17,7 @@ const expected = [
   "package.json", "README.md", "README.ru.md", "LICENSE", "SECURITY.md",
   "bin/empireabat-core.js", "src/server.js", "src/files.js", "examples/start.js",
   "examples/site/index.html", "examples/site/lesson.css", "examples/site/lesson.js",
-  "examples/site/Буквы-Ӏ.json", "docs/API.md", "docs/INSTALL.md"
+  "examples/site/Буквы-Ӏ.json", "docs/API.md", "docs/INSTALL.md", "docs/INTEGRATION.md"
 ].sort();
 
 test("inspect, install, run and remove the offline npm artifact in a clean consumer",
