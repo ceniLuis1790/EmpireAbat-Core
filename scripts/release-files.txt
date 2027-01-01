@@ -15,6 +15,7 @@ README.md
 README.ru.md
 ROADMAP.md
 SECURITY.md
+bin/empireabat-core.js
 docs/API.md
 docs/ARCHITECTURE.md
 docs/INSTALL.md
@@ -30,7 +31,11 @@ package.json
 scripts/check.mjs
 scripts/release-files.txt
 scripts/release.mjs
+src/files.js
 src/server.js
 tests/browser.mjs
+tests/cli.test.js
 tests/core.test.js
+tests/launch.js
+tests/media.test.js
 tests/release.test.js
