@@ -44,7 +44,7 @@ function sums(root, manifest) {
     const hash = createHash("sha256").update(readFileSync(join(root, subpath))).digest("hex");
     assert.equal(hash, sum, subpath);
     names.add(subpath);
-    if (manifest === "SHA256SUMS") console.log(hash, subpath);
+    if (manifest === "SHA256SUMS") console.log("::notice title=Desktop SHA-256::" + hash + "  " + subpath);
   }
   return names;
 }
@@ -136,7 +136,9 @@ async function runLesson(root, browser, existing) {
 assert.equal(spawnSync(join(system, "where.exe"), ["node.exe"], options).status, 1, "Node must be absent on child PATH");
 for (const f of [folder, data, shortcut]) assert.ok(!existsSync(f), "Expected a clean runner profile");
 assert.deepEqual(sums(artifacts, "SHA256SUMS"), new Set(["-Setup.exe", "-Portable.exe", "-Portable.zip"].map(s => base + s)));
-console.log("OS", shell("(Get-CimInstance Win32_OperatingSystem).Caption"));
+const caption = shell("(Get-CimInstance Win32_OperatingSystem).Caption");
+assert.match(caption, /Windows Server 2025/);
+console.log("::notice title=Desktop runner::" + caption.replace(/[^ A-Za-z0-9.-]/g, ""));
 shell("Expand-Archive -LiteralPath $env:ZIP_FILE -DestinationPath $env:DEPLOY_DIR",
   { ZIP_FILE: join(artifacts, base + "-Portable.zip"), DEPLOY_DIR: temporary });
 verifyApp(portable);

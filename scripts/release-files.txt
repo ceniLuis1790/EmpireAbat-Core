@@ -40,6 +40,8 @@ desktop/windows/toolchain.json
 docs/ADOPTION.md
 docs/API.md
 docs/ARCHITECTURE.md
+docs/BUILD-WINDOWS.md
+docs/DESKTOP.md
 docs/FEEDBACK.md
 docs/INSTALL.md
 docs/INTEGRATION.md
