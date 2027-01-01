@@ -298,3 +298,6 @@ footer .wrap { padding: 1.1rem 0; }
   section { padding: 1.15rem; }
   #letters { gap: .25rem; }
 }
+details { margin-top: .6rem; }
+summary { min-height: 44px; padding-block: .65rem; cursor: pointer; color: var(--pine); font-weight: 650; }
+details pre + pre { margin-top: .5rem; }

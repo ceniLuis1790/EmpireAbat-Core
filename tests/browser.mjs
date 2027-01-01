@@ -193,8 +193,10 @@ test("static Pages directory works under a subpath without any Node backend", as
   assert.equal(await page.locator("#point").innerText(), "U+04C0");
   await page.locator("#letters button").nth(1).click();
   assert.equal(await page.locator("#point").innerText(), "U+0049");
-  assert.match(await page.locator("#start code").innerText(), /4173/);
-  assert.match(await page.locator("#npm-link").getAttribute("href"), /^https:\/\/(docs|www)\.npmjs\.com\//);
+  assert.match(await page.locator("#start > div > pre code").innerText(), /4173/);
+  assert.equal(await page.locator("#npm-link").getAttribute("href"), "https://www.npmjs.com/package/empireabat-core");
+  await page.locator("#start summary").click();
+  assert.match(await page.locator("#start details").innerText(), /empireabat-core@0\.2\.0/);
   for (const width of [320, 390, 710, 711, 880, 1050, 1051, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

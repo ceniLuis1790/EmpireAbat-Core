@@ -42,7 +42,7 @@
     <main class="wrap" id="top">
       <div class="intro">
         <div>
-          <p class="eyebrow"><span data-ru="Демонстрация">Interactive demo</span><span class="version">Core v0.2.0</span></p>
+          <p class="eyebrow"><span data-ru="Демонстрация">Interactive demo</span><span class="version">U+04C0</span></p>
           <h1 data-ru="Знакомство с Юникодом">Meet Unicode</h1>
           <p class="lead" data-ru="Как компьютер различает похожие буквы? Попробуйте три задания. С EmpireAbat Core их можно запускать без интернета.">How does a computer tell lookalike letters apart? Try three activities you can run offline with EmpireAbat Core.</p>
           <p class="static-message" hidden data-ru="Здесь открыта статическая копия урока. Сервер Core на этой странице не запущен.">This is a static preview of the lesson. The Core server is not running on this page.</p>
@@ -151,10 +151,16 @@
         </div>
         <div>
           <pre><code>node bin/empireabat-core.js --port 4173</code></pre>
+          <details>
+            <summary data-ru="Установить через npm">Install with npm</summary>
+            <p data-ru="В отдельной папке проекта можно установить пакет из реестра. Для первой установки нужен интернет.">In a separate project folder, you can install the published package. The first install needs internet access.</p>
+            <pre><code>npm install --ignore-scripts --save-exact empireabat-core@0.2.0</code></pre>
+            <pre><code>npx --no-install empireabat-core --port 4173</code></pre>
+          </details>
           <p data-ru="Откройте напечатанный адрес в браузере на этом же устройстве. Для остановки нажмите Ctrl+C.">Open the printed address in a browser on the same device. Press Ctrl+C to stop.</p>
           <div class="links">
             <a href="https://github.com/ceniLuis1790/EmpireAbat-Core/releases/download/v0.2.0/empireabat-core-0.2.0.tgz" data-ru="Локальный пакет npm (.tgz)">Local npm package (.tgz)</a>
-            <a id="npm-link" href="https://docs.npmjs.com/cli/commands/npm-install/" data-ru="Справка npm">npm install guide</a>
+            <a id="npm-link" href="https://www.npmjs.com/package/empireabat-core" data-ru="Открыть в npm">View on npm</a>
           </div>
         </div>
       </div>
