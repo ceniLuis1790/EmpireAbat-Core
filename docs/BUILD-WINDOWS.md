@@ -25,8 +25,9 @@ file. Never treat a matching checksum as proof of the publisher's identity.
 
 Use a fresh checkout on Linux x86-64, Python 3.11 or newer, `curl`, GNU
 userland, `dpkg-deb` and the standard C and GCC runtime libraries.
+Use the system programs `/usr/bin/curl` and `/usr/bin/dpkg-deb`.
 The tested build hosts use Debian 13 or Ubuntu 24.04. Allow about 2 GiB
-of temporary space. Use regular local paths without symlinks. No root
+of temporary space. Use regular local paths without symlinks or colons. No root
 installation, global npm packages or Windows SDK is required.
 
 ```sh

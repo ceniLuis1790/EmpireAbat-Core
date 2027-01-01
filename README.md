@@ -32,7 +32,7 @@ Open the printed address on **the same computer**. Stop with **Ctrl+C**. No pack
 
 ### npm installation
 
-In a new empty directory with Node.js 24 and npm, run
+Create an empty folder called `core-lesson`. Open a terminal there with Node.js 24 and npm. The folder name is used by `npm init`. Parent paths and lesson names can contain Unicode. Run
 
 ```sh
 npm init -y

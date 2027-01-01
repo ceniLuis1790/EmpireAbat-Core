@@ -5,7 +5,6 @@
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import platform
 import re
@@ -61,7 +60,7 @@ def fetch(url, cache, name, digest, offline):
         require(not offline, "Missing offline input " + name)
         with tempfile.TemporaryDirectory(dir=cache) as tmp:
             part = Path(tmp) / "download"
-            subprocess.run(["curl", "-q", "--proto", "=https", "--fail", "--silent", "--show-error",
+            subprocess.run(["/usr/bin/curl", "-q", "--proto", "=https", "--fail", "--silent", "--show-error",
                             "--retry", "3", "--max-time", "300", "--output", part, url], check=True)
             require(sha(part) == digest, "Unexpected download " + name)
             part.replace(target)
@@ -78,7 +77,7 @@ def toolchain(args, work):
                 re.fullmatch(r"pool/main/[a-z0-9+.-]+/[a-z0-9+.-]+/[a-zA-Z0-9_+.~-]+\.deb", file)
                 and ".." not in file, "Unexpected package path")
         deb = fetch("https://deb.debian.org/debian/" + file, args.cache, name + ".deb", entry["sha256"], args.offline)
-        subprocess.run(["dpkg-deb", "--extract", deb, prefix], check=True)
+        subprocess.run(["/usr/bin/dpkg-deb", "--extract", deb, prefix], check=True)
     return prefix / "usr"
 
 
@@ -133,22 +132,24 @@ def icon(path):
     path.write_bytes(data + b"".join(body for _, body in images))
 
 
-def compile_launcher(work, env, stage):
+def compile_launcher(work, tools, env, stage):
+    # Only the verified compiler suite and system tools are on the child PATH.
+    binaries = tools / "bin"
     for name in ("launcher.c", "launcher.rc", "launcher.manifest", "setup.nsi"):
         (work / name).write_bytes(source("desktop/windows/" + name))
     require('version="' + NUMERIC + '"' in (work / "launcher.manifest").read_text(), "Update manifest version")
     (work / "version.h").write_text('#define EA_VERSION ' + NUMERIC.replace(".", ",") +
                                     '\n#define EA_LABEL "' + VERSION + '"\n', encoding="ascii")
     icon(work / "brand.ico")
-    subprocess.run(["x86_64-w64-mingw32-windres", "--preprocessor=" + GCC, "--preprocessor-arg=-E",
+    subprocess.run([binaries / "x86_64-w64-mingw32-windres", "--preprocessor=" + GCC, "--preprocessor-arg=-E",
                     "--preprocessor-arg=-xc", "--preprocessor-arg=-DRC_INVOKED", "-O", "coff",
                     "launcher.rc", "resource.o"], cwd=work, env=env, check=True)
     flags = ["-std=c17", "-municode", "-mwindows", "-O2", "-Wall", "-Wextra", "-Werror",
              "-fstack-protector-strong", "-static", "-s",
              "-Wl,--no-insert-timestamp,--dynamicbase,--high-entropy-va,--nxcompat,--disable-auto-import"]
-    subprocess.run([GCC, *flags, "launcher.c", "resource.o", "-lshell32", "-o", "payload/EmpireAbat.exe"],
+    subprocess.run([binaries / GCC, *flags, "launcher.c", "resource.o", "-lshell32", "-o", "payload/EmpireAbat.exe"],
                    cwd=work, env=env, check=True)
-    objdump = subprocess.check_output(["x86_64-w64-mingw32-objdump", "-p", stage / "EmpireAbat.exe"],
+    objdump = subprocess.check_output([binaries / "x86_64-w64-mingw32-objdump", "-p", stage / "EmpireAbat.exe"],
                                       env=env, text=True)
     libs = {x.lower() for x in re.findall(r"DLL Name: (\S+)", objdump)}
     require(libs == {"advapi32.dll", "kernel32.dll", "msvcrt.dll", "shell32.dll", "user32.dll"},
@@ -183,7 +184,7 @@ def build_stage(work, tools, env, args):
         shutil.copyfile(path, stage / "notices" / (target + ".txt"))
     meta = {"name": "empireabat-core-desktop", "private": True, "version": VERSION, "type": "commonjs"}
     (stage / "package.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="ascii")
-    compile_launcher(work, env, stage)
+    compile_launcher(work, tools, env, stage)
     (stage / "FILES.sha256").write_text(checksums(files_in(stage)), encoding="utf-8")
     return files_in(stage)
 
@@ -229,7 +230,7 @@ def build(args, work):
     outputs = {}
     for kind in ("Setup", "Portable"):
         target = BASE + "-" + kind + ".exe"
-        args_nsis = ["makensis", "-V2", "-WX", "-INPUTCHARSET", "UTF8", "-DVERSION=" + VERSION,
+        args_nsis = [tools / "bin/makensis", "-V2", "-WX", "-INPUTCHARSET", "UTF8", "-DVERSION=" + VERSION,
                      "-DNUMERIC=" + NUMERIC, "-DOUTPUT=" + target]
         if kind == "Portable":
             args_nsis.append("-DPORTABLE")
@@ -268,6 +269,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         require(folder.resolve() == folder, "Choose a directory without symlinks")
         setattr(args, name, folder)
+    require(":" not in str(args.output), "Choose a directory without a PATH separator")
     require(not any(args.output.iterdir()), "Choose an empty output directory")
     with tempfile.TemporaryDirectory(prefix="desktop-", dir=args.output) as tmp:
         build(args, Path(tmp))

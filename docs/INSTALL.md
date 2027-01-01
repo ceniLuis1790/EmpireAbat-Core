@@ -35,7 +35,9 @@ public. The official [registry tarball](https://registry.npmjs.org/empireabat-co
 matches the uploaded TGZ on [GitHub](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.2.0).
 Its SHA-256 is `88b28d7bfab3c0050ebb047455df968590a91bbefcd9d5aebc005314bafde584`.
 Check the exact version, registry and integrity in your lockfile. Start
-in an empty directory on a machine with npm and Node.js 24.
+in an empty directory named `core-lesson` on a machine with npm and Node.js 24.
+The default package name used by `npm init` must be valid in npm. Create
+this subfolder inside any Unicode parent directory you already have.
 
 ```sh
 npm init -y
@@ -119,8 +121,11 @@ See [security](../SECURITY.md) for trust requirements.
 2. Выполните в каталоге с `package.json` команду `node examples/start.js`.
    Откройте показанный адрес на этом компьютере. Для порта 4173 используйте
    `node bin/empireabat-core.js --port 4173`. Остановите процесс через Ctrl+C.
-3. Для установки из npm в новой папке выполните пять команд раздела
-   [npm artifact](#npm-artifact). Версия 0.2.0 опубликована. Её проверенный
+3. Для установки из npm в новой папке `core-lesson` выполните пять команд раздела
+   [npm artifact](#npm-artifact). Если `npm init` сообщает Invalid name,
+   выберите для этой папки короткое имя из строчных латинских букв.
+   Путь выше и имена уроков могут содержать кириллицу.
+   Версия 0.2.0 опубликована. Её проверенный
    архив из реестра совпал с файлом TGZ релиза. Для автономной установки
    можно заранее получить этот TGZ и использовать команду с `--offline`.
 4. Удаление выполняется командой
