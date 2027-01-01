@@ -1,55 +1,70 @@
 # Evidence of use · Наблюдения об использовании
 
-Snapshot on **2027-01-01 UTC, before the 0.2.0 pull request**. Counts change.
-GitHub search results, CI jobs, maintainer demos and package downloads cannot
-establish how many people teach with this software. No analytics, cookies or
-reporting endpoint have been added to the server.
+**2027-01-01 UTC.** GitHub counters checked at 12:38 UTC, after the npm
+release and opening PR #5. The public registry and weekly counter were
+checked again in the [distribution job](https://github.com/ceniLuis1790/EmpireAbat-Core/actions/runs/53140490742/job/164556909732).
+Counts change. This record includes no tracking code, learner records or
+personal analytics.
 
-| Measure / Показатель | Observation / Наблюдение | Source, confidence and limit / Источник и ограничение |
+| Measure / Показатель | Observation / Наблюдение | Source and scope / Источник и границы |
 | --- | --- | --- |
-| Stars / Звёзды | 0 | [Repository API](https://api.github.com/repos/ceniLuis1790/EmpireAbat-Core) · High for this snapshot. Interest only. |
-| Forks / Форки | 0 | [Forks](https://github.com/ceniLuis1790/EmpireAbat-Core/forks) · High for GitHub's visible count. Private copies are unknown. |
-| Unique visitors / Уникальные посетители | Unavailable / Нет данных | [Traffic](https://github.com/ceniLuis1790/EmpireAbat-Core/graphs/traffic) · Views API returned 403. No estimate. |
-| Unique clones / Уникальные клонирования | Unavailable / Нет данных | [Traffic](https://github.com/ceniLuis1790/EmpireAbat-Core/graphs/traffic) · Clones API returned 403. Bots and CI can clone too. |
-| Release downloads / Скачивания релиза | Unavailable / Нет данных | [v0.1.0](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0) · Only generated source links. No uploaded asset counter. |
-| npm downloads / Скачивания npm | Unavailable / Нет данных | `GET https://registry.npmjs.org/empireabat-core` · 404 at observation. No documented public package. |
-| Ordinary issues / Задачи | 1 open, by maintainer | [#3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3) · High. Invitation, no public comments when checked. |
-| Pull requests / Запросы изменений | 2 open, both Dependabot | [#1](https://github.com/ceniLuis1790/EmpireAbat-Core/pull/1) and [#2](https://github.com/ceniLuis1790/EmpireAbat-Core/pull/2) · High. Dependency automation only. |
-| Independent contributors / Независимые участники | None verified / Не подтверждены | [Contributors](https://github.com/ceniLuis1790/EmpireAbat-Core/graphs/contributors) · Only ceniLuis1790 was listed. Account identity cannot prove independence. |
-| Independent deployments / Внешние внедрения | None verified / Не подтверждены | [Feedback](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3) and [issue list](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) · Limited to public reports inspected. Private use is unknown. |
+| Stars / Звёзды | 0 | [Repository API](https://api.github.com/repos/ceniLuis1790/EmpireAbat-Core) |
+| Forks / Форки | 0 | [Public forks](https://github.com/ceniLuis1790/EmpireAbat-Core/forks) |
+| Unique visitors and clones / Уникальные посетители и клоны | Unavailable / Нет данных | [Traffic](https://github.com/ceniLuis1790/EmpireAbat-Core/graphs/traffic). Both read requests returned 403. No estimate. |
+| Release v0.2.0 / Файлы релиза | ZIP 3 · TAR.GZ 3 · TGZ 3 · SHA256SUMS 3 | [Per-file counters](https://api.github.com/repos/ceniLuis1790/EmpireAbat-Core/releases/tags/v0.2.0). Verification downloads can contribute. |
+| Release v0.1.0 | No uploaded assets / Нет вложений | [Release](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0). No counters here for automatic source downloads. |
+| npm | 0.2.0 public / опубликован. Weekly count unavailable / число скачиваний неизвестно | [Registry](https://registry.npmjs.org/empireabat-core/0.2.0) and [last-week counter](https://api.npmjs.org/downloads/point/last-week/empireabat-core). Counter returned HTTP 404 on publication day. |
+| Ordinary issues / Задачи | 1 open, 0 replies / 1 открытая, 0 ответов | [#3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3). Maintainer invitation. |
+| Pull requests / Запросы изменений | 3 open, 1 merged / 3 открыты, 1 слит | [#1](https://github.com/ceniLuis1790/EmpireAbat-Core/pull/1) and [#2](https://github.com/ceniLuis1790/EmpireAbat-Core/pull/2) by Dependabot. Maintainer [#4](https://github.com/ceniLuis1790/EmpireAbat-Core/pull/4) merged and [#5](https://github.com/ceniLuis1790/EmpireAbat-Core/pull/5) open. |
+| Independent contributors / Независимые участники | None confirmed / Не подтверждены | [Contributor list](https://github.com/ceniLuis1790/EmpireAbat-Core/graphs/contributors). Only the maintainer account was listed. |
+| Independent feedback and deployments / Отзывы и внедрения Core | None confirmed / Не подтверждены | [Public issue list](https://github.com/ceniLuis1790/EmpireAbat-Core/issues). Unreported use is unknown. |
 
-## How to update this record
+## Interpret the evidence
 
-Record a new dated row or snapshot with a link, scope and observation window.
-For a release with uploaded assets report the count **per asset**. A ZIP,
-a checksum file and an npm download need not represent three people. For
-npm record the package, exact date range and registry source after publication.
-Report the time window shown by GitHub for traffic. Do not retain IP addresses,
-learner records or screenshots of private analytics.
+The [demo](https://ceniluis1790.github.io/EmpireAbat-Core/), npm installation,
+Desktop preview, tests and [release](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.2.0)
+are work by this project. A download can be a repeated check, a CI process
+or a maintainer. Never add asset counters to estimate users. A one-time
+trial, a bug report and ongoing classroom use are different observations.
 
-Separate evidence into maintainer development, automation, other projects
-by the same owner, independent feedback, and independent deployments.
-The [original textbook](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/abat-web/server.js)
-imports a separate embedded server. The [bundled lesson](../examples/start.js)
-and local tests only show feasibility. The first [release](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0)
-and [checks](https://github.com/ceniLuis1790/EmpireAbat-Core/actions/runs/53035034501) demonstrate maintenance.
-Accept a deployment only with permission to link a concrete public project
-or authored statement identifying the version, use and operator. Count a
-project once. An experiment or bug report alone stays feedback.
+The maintainer reports sharing an **earlier Construct-based Abat executable**
+with several private Chechen-language tutors. In the maintainer's account,
+informal Telegram conversations indicated a preference for online lessons
+because organising sessions and retaining work was easier. No teacher
+quotation, participant count or external deployment of Core is inferred.
+The original textbook and other platforms have separate code and audiences.
 
-## Как обновлять сведения
+## Record a new observation
 
-Все строки таблицы относятся к одной дате до открытия PR версии 0.2.0.
-Высокая достоверность относится к показанию GitHub в момент проверки.
-Трафик закрыт для интеграции, у автоматических архивов нет доступных
-счётчиков, публикация в npm не подтверждена. Отсутствие публичного
-подтверждения не доказывает отсутствие пользователей.
+Add a dated snapshot and the precise date window from each counter.
+Keep unavailable metrics distinct from zero. For qualitative reports, use
+the [feedback guide](FEEDBACK.md) and [optional statement](../.github/ISSUE_TEMPLATE/adoption.md).
+Record the exact product, version, context, relationship to the maintainer,
+trial or repeated use, outcome and what the author permits you to cite.
+Use a public link or a consented, anonymised first-hand statement. Count
+a project once. Private tutors can speak for their own practice. No school
+letter, learner name, recording or private chat is needed.
 
-Для следующего среза укажите дату, период, источник и ограничения.
-Отдельно фиксируйте работу владельца, действия ботов и помощников,
-другие проекты владельца, отзывы независимых людей и внедрения.
-[«Абат»](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/abat-web/server.js) использует встроенный модуль.
-Тестовый урок Core и сборки CI показывают работоспособность. Для учёта
-внешнего внедрения нужны разрешение на ссылку и публичное описание
-проекта с версией, задачей и ответственным лицом. Учитывайте проект
-один раз. Не собирайте сведения об учениках.
+## Как читать и обновлять данные
+
+Срез GitHub сделан 1 января 2027 года в 12:38 UTC. Проверка npm проведена
+в тот же день. Ошибки 403 у статистики трафика и 404 у недельного счётчика
+npm не означают нулевых показателей. Запросы для проверки и повторные
+скачивания могут попадать в счётчики. По ним нельзя вычислить число людей,
+учеников или занятий. Демо, установка из npm, сборки и CI относятся к
+работе самого проекта.
+
+По словам владельца, прежний EXE учебника «Абат» на Construct передавался
+нескольким частным преподавателям чеченского языка. Владелец также сообщил,
+что в общении в Telegram преподаватели предпочитали онлайн-занятия из-за
+удобства организации и сохранения учебной информации. Это пересказ владельца
+о другом продукте. Прямых отзывов об использовании Core и подтверждённых
+независимых внедрений на дату среза нет.
+
+Для нового наблюдения запишите дату, продукт, версию, источник, период,
+сценарий, связь с владельцем, результат и границы согласия на цитирование.
+Отделяйте эксперименты и отзывы от регулярного применения. Один проект
+учитывайте один раз. Подойдёт добровольное обезличенное описание практики
+или ссылка с разрешения автора. Не собирайте данные детей, переписку или
+документы школ. [Предыдущий срез](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/v0.2.0/docs/ADOPTION.md)
+сохранён в версии 0.2.0.

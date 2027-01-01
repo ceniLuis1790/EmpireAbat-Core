@@ -38,6 +38,33 @@ long-term support or response-time promise.
   CI uses read-only repository permissions and pinned actions. Scan
   results do not guarantee the absence of vulnerabilities.
 
+## Desktop preview
+
+The Desktop application adds a private state endpoint. Three static UI
+files use the Core handler. Only an authenticated same-origin JSON POST
+to `/session` may read or update state. A fresh random key is handed to
+the browser in a URL fragment, cleared from the address bar and retained
+in tab session storage for reload. Local processes, browser history and
+extensions may still see the initial link. Never share links, console
+output from the source launcher, profiles or backups. Use a trusted OS
+account and a browser profile without untrusted extensions. Neither
+loopback nor the key isolates hostile software running as the same user.
+
+Use only reviewed installs and trusted small imports. Imported lesson
+text is rendered literally. File selection, signature and size checks
+reduce mistakes without authenticating authors, proving rights or securing
+a vulnerable media decoder. Keep the browser and OS current. A backup
+contains unencrypted notes, media and progress with a digest to detect
+accidental changes. Anyone able to change the file can replace its digest.
+Use separate OS profiles and keep backups outside shared or synced folders.
+Revoke access by ending the session and closing the browser tab.
+
+The Windows launcher passes a limited environment to the bundled Node
+runtime. It starts no shell commands from lessons. Installer and portable
+wrappers are unsigned. Stop on any security warning. Before distributing a
+build review the pinned runtime and toolchain against current advisories.
+A Core npm update does not patch Desktop. See the [Desktop guide](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/e45982d0f98fbac83d98972b0f6d60ceec3cc21a/docs/DESKTOP.md).
+
 ## По-русски
 
 О возможной уязвимости сообщите через **Security → Report a vulnerability**
@@ -54,3 +81,14 @@ long-term support or response-time promise.
 на материалы. Даже при запросе фрагмента файл читается целиком. Сверяйте
 источник и контрольные суммы. Ветки разработки предназначены для проверки.
 Гарантий долгосрочной поддержки и срока ответа нет.
+
+В приложении Desktop чтение и запись состояния защищены отдельным
+ключом для каждого запуска и проверкой источника запроса. После открытия
+ключ сохраняется на время вкладки для перезагрузки. Начальный адрес
+могут видеть история, расширения и локальные процессы. Не передавайте
+его третьим лицам. Для разных людей используйте отдельные профили ОС.
+Резервные копии не зашифрованы. Сумма SHA-256 выявляет случайную порчу,
+но её можно заменить вместе с файлом. Проверки формата и размера не
+гарантируют безопасность кодеков или права на файлы. Устанавливайте
+обновления браузера и Windows. Встроенный Node.js обновляется вместе с
+Desktop. У внешних EXE нет цифровой подписи. Не отключайте защиту.

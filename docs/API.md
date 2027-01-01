@@ -1,8 +1,8 @@
-# API · 0.2.0
+# API · Core 0.2.0 and 0.3.0 preview
 
 CommonJS exports are available through `require("./src/server.js")` from
 the repository root. See the [complete launcher](../examples/start.js).
-In a consumer project with the local tarball installed, use
+In a consumer project with the package installed, use
 `require("empireabat-core")`. The API remains experimental. Review the changelog before upgrading.
 
 ## listenLesson(options)
@@ -40,6 +40,22 @@ const server = createStaticServer({
 server.on("error", err => console.error(err.message));
 server.listen(0, () => console.log(server.address().port));
 ```
+
+## createStaticHandler(options) · 0.3.0 preview
+
+The new export returns an async Node `(req, res)` handler. It copies the
+same manifest and applies the same path rules, host validation and response
+headers as `createStaticServer`. It never binds a socket. Your application
+must listen on **127.0.0.1** and keep other routes equally restricted.
+The handler rejects sockets with non-loopback local or remote addresses.
+Do not place it behind a proxy or mix it with an untrusted upload area.
+
+The new boolean `localMediaBlobs` defaults to `false`. Set it to `true`
+only for a trusted application that creates its own audio or video blob
+URLs. This adds `blob:` solely to `media-src` in the CSP. Script permissions
+remain unchanged. The option also applies to the two server helpers.
+The published npm 0.2.0 offers the server helpers without this option or
+the composable handler.
 
 ## Files and requests
 
@@ -90,6 +106,14 @@ SIGTERM stop new connections and allow up to two seconds for active ones.
 The library leaves process signals to the application.
 
 ## По-русски
+
+В кандидате 0.3.0 появился обработчик `createStaticHandler(options)`.
+Он проверяет манифест и пути по тем же правилам, что и сервер, и требует
+локальные адреса обоих концов соединения. Слушатель запускает вызывающее
+приложение. Ограничьте его адресом `127.0.0.1` и отдельно защитите остальные
+маршруты. Параметр `localMediaBlobs` по умолчанию выключен. Значение `true`
+разрешает созданные приложением адреса `blob:` только для медиа.
+В опубликованной версии 0.2.0 доступны два прежних серверных метода.
 
 В исходном коде используйте `require("./src/server.js")`, после установки
 пакета — `require("empireabat-core")`. Функция `listenLesson(options)`

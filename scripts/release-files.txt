@@ -47,6 +47,7 @@ docs/INSTALL.md
 docs/INTEGRATION.md
 docs/LESSONS.md
 docs/RELEASE-NOTES-0.2.0.md
+docs/RELEASE-NOTES-0.3.0.md
 docs/RELEASE.md
 docs/TESTING.md
 examples/site/index.html

@@ -7,6 +7,16 @@ are required. Never share names of learners, personal data, private files,
 tokens, full local paths or content you do not own. Follow the
 [private channel](../SECURITY.md) for suspected security issues.
 
+## Pick a route
+
+- [Static lesson](https://ceniluis1790.github.io/EmpireAbat-Core/) for an
+  immediate browser trial. No local Core listener runs on GitHub Pages.
+- [npm 0.2.0](INSTALL.md#npm-artifact) for a developer. Try both an available
+  port and 4173, then uninstall. Mention setup and any errors.
+- [Desktop preview](DESKTOP.md) for Windows reviewers with a trusted build.
+  Use the [clean client checklist](TESTING.md#clean-client-test-for-adult-reviewers).
+  Never share the session URL, a progress export or local paths.
+
 ## First trial
 
 1. Note the release tag or exact commit. Use a fresh folder and
@@ -43,6 +53,13 @@ for a specific need, or an [adoption report](../.github/ISSUE_TEMPLATE/adoption.
 only for an actual deployment. A test remains feedback. The maintainer
 will request permission before citing any real deployment.
 
+## Выбор варианта
+
+Откройте [статический урок](https://ceniluis1790.github.io/EmpireAbat-Core/)
+в браузере или проверьте отдельную [установку из npm](INSTALL.md#npm-artifact).
+Для [Desktop](DESKTOP.md) используйте доверенную сборку и
+[чек-лист](TESTING.md). Не публикуйте локальную ссылку и резервную копию.
+
 ## Первая проверка
 
 [Оставьте отзыв в обсуждении № 3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3), если вы действительно
@@ -78,3 +95,22 @@ will request permission before citing any real deployment.
 Для повторяемой ошибки используйте [шаблон](../.github/ISSUE_TEMPLATE/bug.md).
 Для предложения есть [отдельный шаблон](../.github/ISSUE_TEMPLATE/feature.md).
 О реальном внедрении сообщайте отдельно и только с разрешения проекта.
+
+## Consent and actual use · Согласие и опыт применения
+
+An adult may complete only the items they want to share. A private tutor
+can report their own practice. No proof from a school is requested.
+In a public thread the account and comment are visible. Leave out personal
+information and get permission before quoting anyone else.
+
+- Product, version, device and task / Продукт, версия, устройство и задача
+- Relationship to project / Связь с автором или проектом
+- One-time trial or use in practice, period / Проба или использование, период
+- What worked and what failed / Что удалось и где возникла трудность
+- May an anonymous summary be published, yes or no / Можно ли опубликовать обезличенный пересказ
+- Optional public source and exact facts permitted / Необязательная ссылка и разрешённые для цитирования факты
+
+Без отдельного согласия не переносите отзыв в материалы о внедрениях.
+Не публикуйте переписку и данные детей. Рассказ о предыдущей версии
+учебника учитывайте отдельно. Для подтверждённого случая применения
+Core есть [отдельный шаблон](../.github/ISSUE_TEMPLATE/adoption.md).

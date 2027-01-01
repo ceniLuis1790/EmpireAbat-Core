@@ -36,7 +36,7 @@ comparisons. Different versions of npm or compression utilities may differ.
    actual reviewed main commit before proposing a tag. Do not tag an old PR
    head. Stop for unresolved security or packaging failures.
 3. For an approved GitHub release use the version in package.json, the
-   [bilingual notes](RELEASE-NOTES-0.2.0.md), the ZIP, TAR.GZ, npm tarball
+   [bilingual notes](RELEASE-NOTES-0.3.0.md), the ZIP, TAR.GZ, npm tarball
    and SHA256SUMS. Upload only reviewed artifacts. Re-download each one
    and compare bytes. Automatic source archives have other names and hashes.
 4. npm publication needs separate confirmation, a current name and ownership
@@ -64,6 +64,26 @@ npm, GNU tar, gzip, zip и unzip. Проверьте перечень исход
 нужно согласие владельца. После слияния повторите проверку на фактическом
 коммите main. Не создавайте тег и релиз без подтверждения. Проверяйте
 скачанные файлы, отличайте их от автоматических архивов GitHub.
-Первая публикация в npm требует отдельного решения, проверки имени,
+Новая публикация в npm требует отдельного решения, проверки имени,
 прав и действующей двухфакторной аутентификации. Не передавайте токены.
 Для публикации сайта также требуется согласие. Сборка ничего не публикует.
+
+## Desktop and registry status · Windows и npm
+
+The public npm 0.2.0 archive is identical to its [release attachment](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.2.0).
+Keep that tag, archive and published version intact. A staged package needs
+the maintainer's 2FA approval before it becomes public. A placeholder is
+insufficient. See [npm publishing guidance](https://docs.npmjs.com/creating-and-publishing-unscoped-public-packages/).
+
+Build Desktop in a separate clean folder with the [Windows build guide](BUILD-WINDOWS.md).
+Compare hashes for the three builds, verify installation on supported
+client systems, review the notices and document signature status. Get
+specific release approval for Desktop. CI artifacts are transient test
+files. A Desktop release and an npm package have independent decisions.
+
+Для Windows применяйте [отдельную процедуру](BUILD-WINDOWS.md). Внешние
+файлы EXE требуют собственной проверки, сверки контрольных сумм и решения
+владельца. Опубликованные тег и файлы версии 0.2.0 сохраняются. Наличие
+черновика npm не доказывает публикацию. Проверяйте версию в официальном
+реестре, целостность архива и работу в чистом проекте после подтверждения
+владельцем с двухфакторной аутентификацией.
