@@ -48,17 +48,29 @@ if (new Set(names.map(s => s.toLowerCase())).size !== names.length) {
 const files = new Map(names.map(name => [name, name === manifest ? list : readInput(name)]));
 for (const name of [manifest, "LICENSE", "README.md", "CHANGELOG.md", "package.json",
   "package-lock.json", "examples/start.js", "examples/site/index.html", "src/server.js",
-  "scripts/release.mjs", "tests/core.test.js", "tests/release.test.js", "tests/browser.mjs"]) {
+  "src/files.js", "bin/empireabat-core.js", "scripts/demo.mjs", "scripts/release.mjs",
+  "tests/launch.js", "tests/cli.test.js", "tests/media.test.js", "tests/package.test.js",
+  "tests/core.test.js", "tests/release.test.js", "tests/browser.mjs"]) {
   if (!files.has(name)) throw new Error("Missing required release file: " + name);
 }
 for (const directory of [".github/workflows/", "docs/"]) {
   if (!names.some(name => name.startsWith(directory))) throw new Error("Missing release files in " + directory);
 }
-const { version, license } = JSON.parse(files.get("package.json"));
-if (!/^\d+\.\d+\.\d+$/.test(version) || license !== "MIT") throw new Error("Invalid release metadata");
+const pkg = JSON.parse(files.get("package.json"));
+const { version, license } = pkg;
+if (!/^\d+\.\d+\.\d+$/.test(version) || license !== "MIT" || pkg.name !== "empireabat-core" ||
+    pkg.dependencies || pkg.optionalDependencies || pkg.bundledDependencies || pkg.bundleDependencies ||
+    Object.keys(pkg.scripts).some(key => /^(?:pre|post)?(?:install|pack|publish|publishOnly|prepare)$/.test(key))) {
+  throw new Error("Invalid release metadata");
+}
+const npmFiles = ["package.json", "README.md", "LICENSE", ...pkg.files].sort();
+if (npmFiles.some(name => !files.has(name) || !/^(?:src\/|bin\/|examples\/|docs\/|[^/]+$)/.test(name))) {
+  throw new Error("Invalid npm input");
+}
 const base = "EmpireAbat-Core-" + version;
 const members = names.map(name => base + "/" + name);
-const archives = [base + ".tar.gz", base + ".zip"];
+const tarball = pkg.name + "-" + version + ".tgz";
+const archives = [base + ".tar.gz", base + ".zip", tarball];
 
 // Build from the verified bytes in a fresh directory. Info-ZIP records local
 // DOS time and file modes even when extra fields are disabled.
@@ -70,13 +82,25 @@ try {
     const file = path.join(staging, base, name);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, data, { flag: "wx" });
-    fs.chmodSync(file, 0o644);
+    fs.chmodSync(file, name === pkg.bin[pkg.name] ? 0o755 : 0o644);
     fs.utimesSync(file, 946684800, 946684800); // 2000-01-01 UTC
   }
   const env = { PATH: "/usr/bin:/bin", LC_ALL: "C.UTF-8", TZ: "UTC" };
   execFileSync("tar", ["--format=ustar", "--owner=0", "--group=0", "--numeric-owner",
     "--no-recursion", "-czf", archives[0], "--", ...members], { cwd: staging, env });
   execFileSync("zip", ["-X", "-UN=UTF8", "-q", "-9", archives[1], "--", ...members], { cwd: staging, env });
+
+  // Pack the very same reviewed tree. Neither user npm settings nor lifecycle
+  // scripts are needed to create this local tarball. No registry is contacted.
+  const npmEnv = { ...env, HOME: staging, PATH: path.dirname(process.execPath) + ":" + env.PATH };
+  const reports = JSON.parse(execFileSync("npm",
+    ["pack", "--offline", "--ignore-scripts", "--json", "--pack-destination", staging],
+    { cwd: path.join(staging, base), env: npmEnv, encoding: "utf8" }));
+  const [report] = reports;
+  if (reports.length !== 1 || report.filename !== tarball ||
+      JSON.stringify(report.files.map(item => item.path).sort()) !== JSON.stringify(npmFiles)) {
+    throw new Error("Unexpected npm contents");
+  }
 
   const sums = archives.map(name => {
     const bytes = fs.readFileSync(path.join(staging, name));

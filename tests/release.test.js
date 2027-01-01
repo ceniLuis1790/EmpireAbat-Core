@@ -28,7 +28,7 @@ test("both archives install offline and reproduce from their own contents", linu
   const base = "EmpireAbat-Core-" + require("../package.json").version;
   const names = fs.readFileSync(path.join(root, manifest), "utf8").trimEnd().split(/\r?\n/).sort();
   const members = names.map(name => base + "/" + name);
-  const archives = [base + ".tar.gz", base + ".zip"];
+  const archives = [base + ".tar.gz", base + ".zip", "empireabat-core-" + require("../package.json").version + ".tgz"];
   const outputs = [...archives, "SHA256SUMS"].sort();
   assert.deepEqual(fs.readdirSync(out).sort(), outputs);
   const sums = archives.map(name => {
@@ -65,8 +65,10 @@ test("both archives install offline and reproduce from their own contents", linu
     }
     assert.ok(!fs.existsSync(path.join(cwd, "node_modules")));
     assert.ok(!fs.existsSync(path.join(cwd, ".git")));
-    // Only the standalone server tests run inside each clean extraction.
-    execFileSync(process.execPath, ["--test", "tests/core.test.js"], { cwd, env });
+    // Exercise the standalone server and CLI in each extraction without dependencies.
+    execFileSync(process.execPath, ["--test", "tests/core.test.js", "tests/cli.test.js", "tests/media.test.js"],
+      { cwd, env });
+    assert.ok(fs.statSync(path.join(cwd, "bin/empireabat-core.js")).mode & 0o100);
     fs.writeFileSync(path.join(cwd, "unlisted.txt"), "not for release");
     fs.chmodSync(path.join(cwd, "LICENSE"), 0o600);
     fs.utimesSync(path.join(cwd, "LICENSE"), 0, 0);

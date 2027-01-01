@@ -54,7 +54,7 @@
     "start": "node bin/empireabat-core.js",
     "test": "node --test tests/core.test.js tests/cli.test.js tests/media.test.js",
     "test:browser": "node tests/browser.mjs",
-    "test:release": "node --test tests/release.test.js",
+    "test:release": "node --test tests/release.test.js tests/package.test.js",
     "check": "node scripts/check.mjs",
     "release": "node scripts/release.mjs",
     "build:demo": "node scripts/demo.mjs"

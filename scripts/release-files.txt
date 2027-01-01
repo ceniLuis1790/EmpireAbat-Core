@@ -39,4 +39,5 @@ tests/cli.test.js
 tests/core.test.js
 tests/launch.js
 tests/media.test.js
+tests/package.test.js
 tests/release.test.js
