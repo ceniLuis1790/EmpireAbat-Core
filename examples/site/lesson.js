@@ -129,6 +129,15 @@ language.addEventListener("click", () => {
   renderLetters();
 });
 
+select("#compare-link").addEventListener("click", event => {
+  const index = characters.findIndex(item => item.letter === "Ӏ");
+  if (index < 0) return;
+  event.preventDefault();
+  choose(index);
+  select("#lab").scrollIntoView({ block: "center" });
+  letters.children[index].focus({ preventScroll: true });
+});
+
 retry.addEventListener("click", async () => {
   await loadLetters();
   (letters.firstElementChild || retry).focus();

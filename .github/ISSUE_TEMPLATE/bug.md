@@ -4,13 +4,15 @@ about: Reproduce a problem using an invented lesson / Опишите ошибк�
 ---
 
 For confidential reports follow SECURITY.md. Do not share personal data,
-private assets, local usernames, credentials or sensitive logs.
-Об уязвимостях сообщайте приватно. Не включайте данные учеников и закрытые файлы.
+private assets, local usernames, session URLs, backups, credentials or sensitive logs.
+Об уязвимостях сообщайте приватно. Не включайте данные учеников,
+закрытые файлы, локальные ссылки и резервные копии.
 
 ## Environment / Среда
 
-Core version or commit, Node version, OS, browser and installation method.
-Версия или коммит, Node.js, ОС, браузер и способ установки.
+Core or Desktop version, Node version if separate, OS, browser and install method.
+Укажите версию Core или Desktop, Node.js при отдельной установке, ОС,
+браузер и способ установки.
 
 ## Minimal steps / Как повторить
 

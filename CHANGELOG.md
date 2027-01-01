@@ -1,6 +1,22 @@
 # Changelog
 
-## 0.2.0 · Unreleased / Готовится к выпуску
+## Core 0.3.0 and Desktop 0.1.0-preview.1 · Unreleased / Готовятся
+
+- Add a composable static handler and opt-in local media blob support.
+  Preserve existing server helpers, exact file lists and loopback checks.
+- Expand the bilingual static lesson, document the public 0.2.0 package
+  and distinguish mission, trial feedback and adoption.
+- Prepare an independent Windows Desktop preview with an embedded runtime,
+  per-user installation, portable choices, reviewed JSON import, bookmarks,
+  notes, local recovery and Windows CI. Keep Desktop out of the npm tarball.
+- [Draft notes](docs/RELEASE-NOTES-0.3.0.md) · [Windows guide](docs/DESKTOP.md)
+
+В Core добавлен обработчик запросов для интеграции с приложениями.
+Обновлены демо и инструкции. Отдельно подготовлена автономная пробная
+версия Desktop для Windows с заметками, закладками, импортом, резервными
+копиями и проверкой установки. В npm входят только компоненты Core.
+
+## 0.2.0 · 2027-01-01
 
 - Add a loopback CLI, explicit lesson root and file options, port selection,
   file preflight and process shutdown handling.
@@ -9,13 +25,13 @@
 - Add bilingual interactions, an Arabic example, retry on invalid data,
   a static preview builder and multi-engine browser tests.
 - Produce a reviewed npm tarball alongside reproducible source archives.
-  Test offline installation and removal. No registry release is implied.
+  Test offline installation and removal. The public [npm package](https://www.npmjs.com/package/empireabat-core) matches the GitHub TGZ.
 - [Release notes](docs/RELEASE-NOTES-0.2.0.md) · [Upgrade guide](docs/INSTALL.md)
 
 Добавлены локальная командная строка, диапазоны байтов для медиа,
 субтитры, смена языка, пример арабской письменности и сборка для
 статического хостинга. Проверяются формат списка, заголовок Host,
-воспроизводимость, установка и удаление локального npm-пакета.
+воспроизводимость, установка и удаление пакета. Версия 0.2.0 доступна в npm.
 При переносе модуля копируйте оба файла из src.
 
 ## 0.1.0

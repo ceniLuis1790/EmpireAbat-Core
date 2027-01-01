@@ -207,6 +207,26 @@ section h2 { display: flex; align-items: center; gap: .75rem; font-size: 1.16rem
 #name { display: block; margin: .3rem 0 .25rem; line-height: 1.35; }
 #note { font-size: .91rem; color: #35534b; }
 #retry { font-weight: 700; text-decoration: underline; }
+#mission {
+  display: grid;
+  grid-template-columns: 1fr .95fr;
+  align-items: center;
+  gap: 8%;
+  margin-top: 3.2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2.8rem;
+}
+#mission h2 {
+  font: 500 clamp(2.1rem, 3.2vw, 3rem)/1.1 Georgia, "Liberation Serif", serif;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+#mission p { color: var(--muted); line-height: 1.65; }
+.compare { border-left: 3px solid #e2813c; padding-left: 1.35rem; }
+.pair { display: flex; gap: 1.3rem; font: bold 2.75rem/1.1 Georgia, serif; margin-bottom: .65rem; }
+#compare-link { display: inline-flex; gap: .55rem; min-height: 44px; align-items: center; color: var(--pine); }
+#lab { scroll-margin-block: 1rem; }
 #start {
   display: grid;
   align-items: center;
@@ -244,11 +264,12 @@ footer .wrap { padding: 1.1rem 0; }
 @media (max-width: 880px) {
   nav { display: none; }
   .bar { min-height: 70px; }
-  #start { gap: 4%; }
+  #start, #mission { gap: 4%; }
 }
 @media (max-width: 710px) {
   .wrap { width: min(91%, 520px); }
-  .intro, .activities, #start { grid-template-columns: 1fr; gap: 1rem; }
+  .intro, .activities, #start, #mission { grid-template-columns: 1fr; gap: 1rem; }
+  #mission { padding-top: 2rem; margin-top: 2rem; gap: 1.55rem; }
   .book { width: 68%; max-width: 295px; }
   h1 { font-size: clamp(2.8rem, 12.3vw, 3.8rem); }
   :lang(ru) h1 { font-size: clamp(2.35rem, 10.4vw, 3.08rem); }
@@ -277,3 +298,6 @@ footer .wrap { padding: 1.1rem 0; }
   section { padding: 1.15rem; }
   #letters { gap: .25rem; }
 }
+details { margin-top: .6rem; }
+summary { min-height: 44px; padding-block: .65rem; cursor: pointer; color: var(--pine); font-weight: 650; }
+details pre + pre { margin-top: .5rem; }

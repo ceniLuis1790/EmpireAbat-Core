@@ -1,24 +1,40 @@
-# Roadmap · План на 90 дней
+# Next 90 days · План на 90 дней
 
-Proposed work after a reviewed release. These are decisions to revisit,
-not commitments to adoption numbers or fixed publication dates.
+This is a proposal for the maintainer. There are no scheduled messages,
+quotas, promises of adoption or automatic releases. Use the dated
+[evidence log](docs/ADOPTION.md) as a baseline.
 
-| Window | Work | Evidence to review |
+| Window | Work | Evidence to keep |
 | --- | --- | --- |
-| Days 1–30 | Verify downloads and checksums from a fresh machine. Ask adult educators and developers to try one offline lesson via [issue #3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3). Triage setup and accessibility problems. | Version, platform, actual task, obstacles, consent to cite. Record an unavailable metric explicitly. |
-| Days 31–60 | Reproduce reported failures and add regression tests. Review a small, independently authored integration if one is volunteered. Check Arabic direction, Cyrillic filenames, captions and keyboard use. | Linked fixes, tests, and permission to reference the trial. A trial stays separate from a deployment. |
-| Days 61–90 | Review recurring needs before extending the API. Compare the next [evidence snapshot](docs/ADOPTION.md) and review maintenance costs and release options. | Dated sources, open limitations, independent examples if confirmed, and a reasoned priority list. |
+| Days 1–30 | Ask willing adult tutors and family members to try the bilingual [static lesson](https://ceniluis1790.github.io/EmpireAbat-Core/). Invite developers to install 0.2.0 in a clean project. Test the unsigned Desktop preview on clean client systems with consent. | Actual version, device, language, completed step, obstacle, optional permission to summarise. Keep Windows 10, Windows 11 and Server results separate. |
+| Days 31–60 | Reproduce reported failures, add regression tests, ask interested tutors to try a lesson of their own and review one independent integration if offered. Verify keyboard use, RTL content, small screens and media. | Fixes linked to repeatable reports, any second use with permission, and missed use cases. Keep demonstrations separate from real practice. |
+| Days 61–90 | Revisit early testers only with permission. Check release counters, npm reporting windows, open issues and new contributors. Decide whether client coverage and signing justify a Desktop release proposal. | New dated snapshot, consented case descriptions, unresolved risks and a release decision. Explain gaps rather than estimating users. |
 
-## План сопровождающего
+Do not collect children's data, require school documents, request stars
+or infer adoption from downloads. Follow each community's rules. Review
+rights before sharing any lesson. Other products and any future sync need
+separate decisions.
 
-- **30 дней.** Проверить загрузку, установку и контрольные суммы на чистой
-  машине. Пригласить взрослых преподавателей и разработчиков к пробному
-  занятию, собрать сведения о препятствиях и доступности.
-- **60 дней.** Воспроизвести ошибки, добавить тесты, при согласии стороннего
-  автора проверить самостоятельный пример. Оценить работу с арабским
-  направлением текста, кириллицей, субтитрами и клавиатурой.
-- **90 дней.** Сопоставить новый срез статистики с предыдущим, отделить
-  испытания от внедрений. На основе повторяющихся задач решить, нужны ли
-  изменения API или следующий выпуск.
+## По-русски
 
-Это предложения. Сроки выпуска и количество пользователей не обещаны.
+**До 30-го дня** предложите желающим взрослым преподавателям и семьям
+пройти [демо](https://ceniluis1790.github.io/EmpireAbat-Core/). Разработчикам
+предложите установить npm 0.2.0 в чистой папке. Проверьте согласованные
+сборки Desktop на отдельных чистых клиентских системах. Запишите версию,
+задачу и препятствие. Спросите разрешение на обезличенное цитирование.
+
+**До 60-го дня** воспроизведите сообщения об ошибках и добавьте тесты.
+Предложите заинтересованному преподавателю подготовить собственный урок.
+При согласии проверьте независимый пример интеграции. Сравните результаты
+повторного применения, работу с клавиатурой, арабским направлением текста,
+мобильной шириной и медиа.
+
+**До 90-го дня** свяжитесь повторно только с разрешившими это взрослыми.
+Обновите [срез данных](docs/ADOPTION.md), выделите реальные повторные
+сценарии и независимые изменения. Сопоставьте пробелы в проверках Windows,
+доступность цифровой подписи и отзывы. Вынесите выпуск Desktop на отдельное
+решение владельца.
+
+Все действия предложены для обсуждения. Отдельно проверяйте права на
+материалы. Не собирайте данные детей, не запрашивайте документы школ и
+не оценивайте число пользователей по скачиваниям.

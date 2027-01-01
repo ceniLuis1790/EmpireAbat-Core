@@ -19,7 +19,8 @@ function readInput(name) {
   const ordinary = name.split("/").every((part, i) =>
     (i === 0 && part === ".github") || /^[\p{L}\p{N}_][\p{L}\p{N}_. -]*$/u.test(part));
   const metadata = ["LICENSE", ".gitignore", ".gitattributes", ".editorconfig"];
-  const text = ordinary && /\.(?:md|m?js|html|css|ya?ml|txt|json)$/.test(name);
+  const windowsSource = /^desktop\/windows\/(?:build\.py|launcher\.(?:c|rc|manifest)|setup\.nsi)$/.test(name);
+  const text = ordinary && (windowsSource || /\.(?:md|m?js|html|css|ya?ml|txt|json)$/.test(name));
   const excluded = /(?:^|[/. _-])(?:node_modules|dist|private|credentials|secrets?|c3p|c3proj|zip|gz|pem|key)(?:$|[/. _-])/i;
   if ((!text && !metadata.includes(name)) || name !== name.normalize("NFC") || excluded.test(name)) {
     throw new Error("Invalid release path");
@@ -48,6 +49,7 @@ if (new Set(names.map(s => s.toLowerCase())).size !== names.length) {
 const files = new Map(names.map(name => [name, name === manifest ? list : readInput(name)]));
 for (const name of [manifest, "LICENSE", "README.md", "CHANGELOG.md", "package.json",
   "package-lock.json", "examples/start.js", "examples/site/index.html", "src/server.js",
+  "desktop/start.js", "desktop/windows/build.py", "desktop/tests/desktop.test.js", "desktop/tests/windows-smoke.mjs",
   "src/files.js", "bin/empireabat-core.js", "scripts/demo.mjs", "scripts/release.mjs",
   "tests/launch.js", "tests/cli.test.js", "tests/media.test.js", "tests/package.test.js",
   "tests/core.test.js", "tests/release.test.js", "tests/browser.mjs"]) {

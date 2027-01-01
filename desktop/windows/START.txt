@@ -1,0 +1,42 @@
+EmpireAbat Core Desktop 0.1.0-preview.1 · Windows x64
+Три демонстрационных занятия. Полный учебник «Абат» сюда не входит.
+
+Как начать
+1. После установки откройте EmpireAbat Core Desktop в меню «Пуск».
+   Для ZIP распакуйте всю папку и запустите EmpireAbat.exe. Для отдельного
+   Portable.exe достаточно открыть сам файл с локального диска.
+2. Занятия откроются в браузере по умолчанию. Интернет не нужен.
+   Дождитесь загрузки. Открывайте одно окно. Не передавайте локальный
+   адрес или снимок адресной строки другим людям.
+3. Откройте «Похожие буквы». Покажите ответ, добавьте закладку и напишите
+   короткую заметку без личных данных. Кнопка EN / RU меняет язык.
+4. В конце нажмите «Сохранить и выйти». Закройте вкладку после сообщения.
+
+Копии и удаление
+«Копии данных» → «Сохранить копию» создаёт незашифрованный файл JSON.
+Храните его в личной папке вне облачной синхронизации. Для восстановления
+выберите копию и подтвердите замену. В папке %LOCALAPPDATA%\EmpireAbat Core Desktop
+файл previous.json хранит предыдущую запись, before-restore.json — состояние
+перед последним восстановлением или удалением урока. Все варианты приложения
+в одном профиле Windows используют одну библиотеку, в том числе Portable.
+Для разных пользователей нужны отдельные профили Windows.
+
+Перед обновлением сделайте копию и выйдите из программы. Удалите прежнюю
+установку в «Параметры» → «Приложения». У переносной версии можно удалить
+её файл или распакованную папку. Учебные данные останутся в профиле. Удаляйте
+указанную папку данных отдельно, только если они вам больше не нужны.
+Если Windows блокирует запуск, остановитесь. Не отключайте защиту.
+
+Getting started
+Open EmpireAbat Core Desktop from Start, run the single portable file or
+extract the whole ZIP and run EmpireAbat.exe. A local copy of Node.js
+opens three sample activities in your default browser. Use one tab and
+keep the local URL to yourself. Do not enter personal information.
+Try the activities, save a bookmark or note, then select Save and exit.
+Use Backups to download an unencrypted JSON copy and restore it after
+review. Keep it private, outside synced folders. Each Windows account has
+one library for all builds in %LOCALAPPDATA%\EmpireAbat Core Desktop.
+Back up before upgrading. Uninstall under Settings → Apps or delete the
+portable files. Your data stays in your profile until separately removed.
+If Windows blocks this unsigned preview, stop and keep protection enabled.
+See LICENSE, AUTHORS.md and notices\Components.txt.

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>EmpireAbat Core Desktop</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="study.css">
+    <script defer src="study.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3 6 3 2 4v15c4-1 6-1 10 2 4-3 6-3 10-2V4c-4-1-6-1-10 2v15"/></symbol>
+      <symbol id="mark" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></symbol>
+      <symbol id="pencil" viewBox="0 0 24 24"><path d="M12 20h9M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="archive" viewBox="0 0 24 24"><path d="M3 9h18v12H3zM2 3h20v6H2zM9 13h6"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+      <symbol id="exit" viewBox="0 0 24 24"><path d="M12 2v9M6 5a9 9 0 1 0 12 0"/></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+    </svg>
+    <template id="scene">
+      <svg class="scene" viewBox="0 0 470 265" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8d994"/><stop offset="1" stop-color="#ffeac4"/></linearGradient>
+          <linearGradient id="mist"><stop stop-color="#11463f"/><stop offset="1" stop-color="#11463f" stop-opacity="0"/></linearGradient>
+          <path id="pine" d="M0 0l-7 18h4l-9 13h6l-12 16h14v10h8V47h14L6 31h6L3 18h4z"/>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h470v265H0z"/>
+        <circle cx="306" cy="87" r="49" fill="#fff5c3"/>
+        <g fill="#fff4d5"><path d="M149 72q8-11 20-9 12-29 36-4 15-3 24 13zM350 49q6-10 14-9 11-22 27-9 8 5 8 10 13-1 18 8z"/></g>
+        <g fill="none" stroke="#234940" stroke-width="2.4" stroke-linecap="round">
+          <path d="M221 34q7-2 12 5 4-9 14-10M261 55q6-2 10 4 3-6 9-7M188 101q7-1 11 5 3-8 9-8"/>
+        </g>
+        <path fill="#d49762" d="m0 155 145-49 57 29 44-31 50 38 96-59 78 21v161H0z"/>
+        <path fill="#6ea89a" d="m0 108 74-44 62 70 88-56 14 15 14-5 65 62 81-33 72-1v149H0z"/>
+        <path fill="#36766d" d="m0 116 84-9 77 43 63-72-16 51 24-9-13 25 39-12 25 21 86-84 101 85v110H0z"/>
+        <path fill="#ffefcb" d="m183 124 41-46 14 15 14-5 33 32-37-15-7 9-17-20-10 19-2-9zM317 121l52-51 63 53-40-18 1 13-26-32-12 21-4-7z"/>
+        <path fill="#275f58" d="m215 172 83-42 45 11 26-71 6 48 28 20 29-8 38 23v112H0z"/>
+        <path fill="#85b679" d="M0 136q90 0 155 26t101 27q80-36 214-43v119H0z"/>
+        <path fill="#ebc364" d="M255 186q-53 20 29 28t-18 51h60q50-45-23-54t-48-25z"/>
+        <path fill="#48846a" d="M470 175q-150 27-119 90h119z"/>
+        <g fill="#184f46"><use href="#pine" x="416" y="139"/><use href="#pine" x="448" y="150"/><use href="#pine" x="393" y="167"/></g>
+        <path fill="#11463f" d="M0 83q77 0 139 78t137 104H0zM470 206q-77 8-145 59h145z"/>
+        <g fill="#103f39">
+          <use href="#pine" transform="translate(165 113) scale(1.7)"/><use href="#pine" transform="translate(194 151) scale(1.35)"/>
+          <use href="#pine" transform="translate(220 184) scale(.8)"/><use href="#pine" transform="translate(444 105) scale(2.4)"/>
+          <use href="#pine" transform="translate(389 156) scale(1.4)"/><use href="#pine" transform="translate(412 185) scale(.8)"/>
+        </g>
+        <path fill="url(#mist)" d="M0 0h150v265H0z"/>
+      </svg>
+    </template>
+    <div id="shell" hidden>
+      <aside>
+        <div class="brand">
+          <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true">
+            <rect x="4" y="9" width="25" height="32" rx="4" transform="rotate(-10 16 25)" fill="#fcb844"/>
+            <rect x="12" y="4" width="24" height="32" rx="4" transform="rotate(10 24 20)" fill="#116452"/>
+            <path d="M25 10l.9 6.7 6.1 3-6.7.9-3 6.2-.9-6.7-6.1-3 6.7-.9z" fill="#ffffec"/>
+          </svg>
+          <div>EmpireAbat<span>Core Desktop</span></div>
+        </div>
+        <nav id="nav" aria-label="Меню"></nav>
+        <div class="sidebar-foot">
+          <p id="privacy"></p>
+          <button type="button" id="quit"></button>
+        </div>
+      </aside>
+      <main>
+        <header><span id="overline"></span><div id="utilities"><span role="status" id="save"></span><button type="button" id="language"></button></div></header>
+        <div role="alert" id="error" hidden></div>
+        <div id="content"></div>
+        <button type="button" id="mobile-quit"></button>
+      </main>
+    </div>
+    <div id="launch" role="status">Загрузка… / Opening…</div>
+    <dialog aria-labelledby="confirm-title">
+      <h2 id="confirm-title"></h2>
+      <p id="summary"></p>
+      <div class="controls"><button id="cancel" class="secondary"></button><button id="accept" class="primary"></button></div>
+    </dialog>
+  </body>
+</html>

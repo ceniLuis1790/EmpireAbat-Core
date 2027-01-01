@@ -1,6 +1,6 @@
 {
   "name": "empireabat-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Run multilingual interactive lessons on IPv4 loopback with an explicit file list and no runtime dependencies.",
   "license": "MIT",
   "author": "ceniLuis1790",
@@ -55,8 +55,10 @@
   },
   "scripts": {
     "start": "node bin/empireabat-core.js",
-    "test": "node --test tests/core.test.js tests/cli.test.js tests/media.test.js",
-    "test:browser": "node tests/browser.mjs",
+    "test": "node --test tests/core.test.js tests/cli.test.js tests/media.test.js desktop/tests/desktop.test.js",
+    "desktop": "node desktop/start.js",
+    "test:desktop": "node --test desktop/tests/desktop.test.js",
+    "test:browser": "node tests/browser.mjs && node desktop/tests/browser.mjs",
     "test:release": "node --test tests/release.test.js tests/package.test.js",
     "check": "node scripts/check.mjs",
     "release": "node scripts/release.mjs",

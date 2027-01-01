@@ -10,4 +10,10 @@ test-results/
 *.c3proj*
 *.gz
 *.zip
+*.tgz
+*.exe
+*.dll
+*.deb
+*.o
+__pycache__/
 .DS_Store

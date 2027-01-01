@@ -26,7 +26,8 @@ Avoid rewriting Latin I into Cyrillic Ӏ or vice versa.
 
 ## From an installed Node application
 
-Install the [local npm archive](INSTALL.md#npm-artifact) in a new project.
+Use [npm 0.2.0 or a verified local archive](INSTALL.md#npm-artifact)
+in a new project.
 Keep the same `lesson` directory alongside this **start.cjs** file.
 
 ```js
@@ -57,6 +58,42 @@ Review the [API](API.md) and [security model](../SECURITY.md) first.
 Use separate folders and lists for separate lessons. Never let a user
 supply an arbitrary directory or executable code through a URL.
 
+## Compose a trusted application · 0.3.0 preview
+
+The default choice for static content is `listenLesson`. For an application
+that owns a request router, install the **local** 0.3.0 candidate and save
+the following alternative next to the same folder as `compose.cjs`.
+
+```js
+const http = require("node:http");
+const path = require("node:path");
+const { createStaticHandler } = require("empireabat-core");
+const content = createStaticHandler({
+  root: path.join(__dirname, "lesson"),
+  files: ["index.html", "show.js", "ответ.json"]
+});
+const app = http.createServer(content);
+app.on("error", error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
+app.listen(0, "127.0.0.1", () => {
+  console.log("http://127.0.0.1:" + app.address().port + "/");
+});
+process.once("SIGINT", () => app.close());
+process.once("SIGTERM", () => app.close());
+```
+
+Run `node compose.cjs` and repeat the answer and 404 checks above.
+The calling app owns the listener, shutdown, timeouts and any other routes.
+Keep writable storage outside the lesson tree. For stateful interactions,
+authenticate every request, restrict origins, constrain message sizes and
+validate the whole schema. Never expose a filesystem path parameter.
+The [Desktop example](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/e45982d0f98fbac83d98972b0f6d60ceec3cc21a/desktop/server.js) composes three UI files
+with a separate authenticated JSON endpoint and stores approved media as
+data. It uses no third-party lesson JavaScript. Review the
+[Desktop schema](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/e45982d0f98fbac83d98972b0f6d60ceec3cc21a/docs/DESKTOP.md#lesson-format) for data-only imports.
+
 ## Static demo
 
 Run `npm run build:demo` from the source directory. The output is exactly
@@ -66,18 +103,19 @@ subpath. The page labels itself as a static preview. No Core listener runs
 in a visitor's browser. The hosting provider controls its headers and may
 keep normal access logs.
 
-Verify the static build locally with the [browser suite](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/TESTING.md).
+Verify the static build locally with the [browser suite](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/e45982d0f98fbac83d98972b0f6d60ceec3cc21a/docs/TESTING.md).
 For a manual preview after building, use
 
 ```sh
 node bin/empireabat-core.js --root dist/pages --file index.html --file lesson.js --file lesson.css --file Буквы-Ӏ.json
 ```
 
-This last command uses Core as the local test host. The same four files
-can be served by an ordinary static host. Publishing is a separate owner
-decision. For GitHub Pages use only the reviewed contents of `dist/pages`
-as the deployment artifact. Never upload the checkout, other archives,
-private lessons or credentials. No deployment job runs in this project.
+This last command uses Core as the local test host.
+[The public preview](https://ceniluis1790.github.io/EmpireAbat-Core/) uses
+GitHub Pages. Its separate `gh-pages` branch contains the four reviewed
+files, a license and `.nojekyll`. Changes to the main branch or a PR do
+not deploy this site. Never upload the checkout, archives, private lessons
+or credentials to the site.
 
 ## Compatibility review for an existing learning site
 
@@ -97,14 +135,21 @@ Core подходит для автономного урока без учётн
 Первая команда выше задаёт папку и явный список. В браузере по напечатанному
 адресу нажмите **Show answer**. Ожидается ответ 7, а путь `/notes.txt`
 должен вернуть 404. При подключении к приложению Node.js установите
-[локальный пакет](INSTALL.md), сохраните код примера в `start.cjs`
+[версию npm 0.2.0 или проверенный TGZ](INSTALL.md), сохраните код примера в `start.cjs`
 и выполните `node start.cjs`. При закрытии окна остановите сервер.
 
 Для осмотра статической версии выполните `npm run build:demo` и команду
 из раздела [Static demo](#static-demo). В папку `dist/pages` попадут
 только четыре файла. На статическом хостинге работают сами задания.
-HTTP-заголовки, доступ к файлам и журналы определяет хостинг. Публикация
-на GitHub Pages требует решения владельца и отдельного развёртывания.
+HTTP-заголовки, доступ к файлам и журналы определяет хостинг.
+[Демо GitHub Pages](https://ceniluis1790.github.io/EmpireAbat-Core/)
+обновляется из отдельной ветки `gh-pages`. PR его не публикуют.
+
+Если ваше приложение уже управляет HTTP-сервером, проверьте автономный
+пример `compose.cjs` из раздела выше с локальным пакетом 0.3.0. Сохраните
+привязку к `127.0.0.1`, ограничьте время запросов и защитите собственные
+маршруты. Не храните заметки в папке урока. Для импорта без стороннего
+кода подходит [формат Desktop](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/e45982d0f98fbac83d98972b0f6d60ceec3cc21a/docs/DESKTOP.md#lesson-format).
 
 Для оценки совместимости с учебным сайтом начните с одной самостоятельной
 страницы на оригинальных данных в отдельной папке. Проверьте права на

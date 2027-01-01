@@ -36,8 +36,9 @@ class LessonServer extends http.Server {
   }
 }
 
-function createStaticServer({ root, files, scriptHashes = [], resolveType = type => type }) {
+function createStaticHandler({ root, files, scriptHashes = [], resolveType = type => type, localMediaBlobs = false }) {
   if (typeof root !== "string" || !root || root.includes("\0")) throw new TypeError("Specify a lesson directory");
+  if (typeof localMediaBlobs !== "boolean") throw new TypeError("Expected a boolean for localMediaBlobs");
   if (typeof resolveType !== "function") throw new TypeError("Invalid type resolver");
   root = path.resolve(root);
   const manifest = copyManifest(files);
@@ -52,10 +53,10 @@ function createStaticServer({ root, files, scriptHashes = [], resolveType = type
     "default-src 'none'", "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'", "form-action 'none'",
     "script-src 'self'" + sources.map(source => " " + source).join(""),
     "worker-src 'self'", "style-src 'self' 'unsafe-inline'", "font-src 'self'",
-    "connect-src 'self'", "img-src 'self' data:", "media-src 'self'"
+    "connect-src 'self'", "img-src 'self' data:", "media-src 'self'" + (localMediaBlobs ? " blob:" : "")
   ].join("; ");
 
-  return new LessonServer(async (req, res) => {
+  return async function serve(req, res) {
     res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
     res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
     res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
@@ -70,6 +71,7 @@ function createStaticServer({ root, files, scriptHashes = [], resolveType = type
       res.end(http.STATUS_CODES[status]);
     }
 
+    if (req.socket.localAddress !== HOST || req.socket.remoteAddress !== HOST) return error(403);
     if (req.headersDistinct.host?.length !== 1) return error(400);
     const port = req.socket.localPort;
     if (req.headers.host !== HOST + ":" + port && !(port === 80 && req.headers.host === HOST)) {
@@ -115,7 +117,11 @@ function createStaticServer({ root, files, scriptHashes = [], resolveType = type
     } catch {
       error(404);
     }
-  });
+  };
+}
+
+function createStaticServer(options) {
+  return new LessonServer(createStaticHandler(options));
 }
 
 async function listenLesson({ port = 0, host = HOST, ...options }) {
@@ -125,4 +131,4 @@ async function listenLesson({ port = 0, host = HOST, ...options }) {
   return server;
 }
 
-module.exports = { createStaticServer, listenLesson };
+module.exports = { createStaticHandler, createStaticServer, listenLesson };
