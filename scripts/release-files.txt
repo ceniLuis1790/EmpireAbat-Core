@@ -29,6 +29,7 @@ examples/start.js
 package-lock.json
 package.json
 scripts/check.mjs
+scripts/demo.mjs
 scripts/release-files.txt
 scripts/release.mjs
 src/files.js

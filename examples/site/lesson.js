@@ -3,12 +3,33 @@
 
 "use strict";
 
-const reveal = document.querySelector("#reveal");
-const answer = document.querySelector("#answer");
+const select = selector => document.querySelector(selector);
+const reveal = select("#reveal");
+const answer = select("#answer");
+const feedback = select("#feedback");
+const letters = select("#letters");
+const note = select("#note");
+const retry = select("#retry");
+const language = select("#language");
+const labels = [...document.querySelectorAll("[data-ru]")].map(node => [node, node.textContent]);
+let russian = false;
+let characters = [];
+let active = 0;
+let loading = false;
+const translate = (en, ru) => russian ? ru : en;
+
+select(".static-message").hidden = document.documentElement.dataset.mode !== "static";
+
+function showAnswer() {
+  reveal.setAttribute("aria-expanded", String(!answer.hidden));
+  reveal.firstElementChild.textContent = answer.hidden
+    ? translate("Show answer", "Показать ответ")
+    : translate("Hide answer", "Скрыть ответ");
+}
+
 reveal.addEventListener("click", () => {
   answer.hidden = !answer.hidden;
-  reveal.setAttribute("aria-expanded", String(!answer.hidden));
-  reveal.textContent = answer.hidden ? "Show answer" : "Hide answer";
+  showAnswer();
 });
 
 function selectButton(selected) {
@@ -17,50 +38,99 @@ function selectButton(selected) {
   }
 }
 
-const feedback = document.querySelector("#feedback");
+function showFeedback() {
+  const choice = select(".choices [aria-pressed=true]");
+  if (!choice) return;
+  const correct = choice.hasAttribute("data-correct");
+  feedback.classList.toggle("correct", correct);
+  feedback.textContent = correct
+    ? translate("Correct! U+0041 is one example.", "Верно! Например, U+0041.")
+    : translate("Try again. Look at the numbers on the flashcard.", "Попробуйте ещё раз. Подсказка есть в ответе на карточке.");
+}
+
 for (const choice of document.querySelectorAll(".choices button")) {
   choice.addEventListener("click", () => {
     selectButton(choice);
-    const correct = choice.hasAttribute("data-correct");
-    feedback.classList.toggle("correct", correct);
-    feedback.textContent = correct
-      ? "Correct! U+0041 is one example."
-      : "Try again. Look at the numbers on the flashcard.";
+    showFeedback();
   });
 }
 
-const letters = document.querySelector("#letters");
-const note = document.querySelector("#note");
-
-async function loadLetters() {
-  const response = await fetch("./Буквы-Ӏ.json");
-  if (!response.ok) throw new Error("Missing character list");
-  const items = await response.json();
-  if (!Array.isArray(items) || !items.length || !items.every(item =>
-    item && typeof item.letter === "string" && [...item.letter].length === 1 &&
-    [item.script, item.name, item.note].every(value => typeof value === "string")
-  )) throw new Error("Invalid character list");
-
-  // Keep the content file declarative. All supplied strings are displayed as text.
-  for (const item of items) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-label", item.name);
-    const glyph = document.createElement("b");
-    glyph.textContent = item.letter;
-    button.append(glyph, item.script);
-    button.addEventListener("click", () => {
-      selectButton(button);
-      const hex = item.letter.codePointAt(0).toString(16).toUpperCase();
-      document.querySelector("#point").textContent = "U+" + hex.padStart(4, "0");
-      document.querySelector("#name").textContent = item.name;
-      note.textContent = item.note;
-    });
-    letters.append(button);
-  }
-  letters.firstElementChild.click();
+function describe(item, key) {
+  return russian && typeof item.ru?.[key] === "string" ? item.ru[key] : item[key];
 }
 
-loadLetters().catch(() => {
-  note.textContent = "The character list could not be loaded. Check the local JSON file and reload.";
+function choose(index) {
+  active = index;
+  selectButton(letters.children[index]);
+  const item = characters[index];
+  const hex = item.letter.codePointAt(0).toString(16).toUpperCase();
+  select("#point").textContent = "U+" + hex.padStart(4, "0");
+  select("#name").textContent = describe(item, "name");
+  note.textContent = describe(item, "note");
+}
+
+function renderLetters() {
+  retry.hidden = loading || characters.length > 0;
+  if (!characters.length) {
+    note.textContent = loading
+      ? translate("Loading the local character list…", "Загружаем список букв…")
+      : translate("Cannot load the character list. Check the JSON file.", "Не удалось открыть список букв. Проверьте файл JSON.");
+    return;
+  }
+  // Each lesson string is text, even if the data contains markup.
+  letters.replaceChildren();
+  characters.forEach((item, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", describe(item, "name"));
+    button.title = describe(item, "name");
+    const glyph = document.createElement("b");
+    glyph.textContent = item.letter;
+    glyph.dir = "auto";
+    if (["en", "ru", "ce", "ar"].includes(item.lang)) glyph.lang = item.lang;
+    button.append(glyph);
+    button.addEventListener("click", () => choose(index));
+    letters.append(button);
+  });
+  choose(active);
+}
+
+async function loadLetters() {
+  loading = true;
+  renderLetters();
+  try {
+    const response = await fetch("./Буквы-Ӏ.json");
+    if (!response.ok) throw new Error("Missing character list");
+    const items = await response.json();
+    if (!Array.isArray(items) || !items.length || !items.every(item =>
+      item && typeof item.letter === "string" && [...item.letter].length === 1 &&
+      [item.script, item.name, item.note].every(value => typeof value === "string")
+    )) throw new Error("Invalid character list");
+    characters = items;
+  } catch {
+    characters = [];
+  } finally {
+    loading = false;
+    renderLetters();
+  }
+}
+
+language.addEventListener("click", () => {
+  russian = !russian;
+  document.documentElement.lang = russian ? "ru" : "en";
+  document.title = russian
+    ? "Знакомство с Юникодом · EmpireAbat Core" : "Meet Unicode · EmpireAbat Core";
+  language.lang = russian ? "en" : "ru";
+  language.setAttribute("aria-label", translate("Переключить на русский", "Switch to English"));
+  language.lastElementChild.textContent = translate("RU", "EN");
+  for (const [node, en] of labels) node.textContent = translate(en, node.dataset.ru);
+  showAnswer();
+  showFeedback();
+  renderLetters();
 });
+
+retry.addEventListener("click", async () => {
+  await loadLetters();
+  (letters.firstElementChild || retry).focus();
+});
+loadLetters();

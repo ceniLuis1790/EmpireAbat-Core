@@ -3,24 +3,55 @@
     "letter": "Ӏ",
     "script": "Cyrillic",
     "name": "Cyrillic letter palochka",
-    "note": "The Chechen alphabet uses this letter. Compare it with the Latin I."
+    "note": "The Chechen alphabet uses this letter. Compare it with the Latin I.",
+    "lang": "ce",
+    "ru": {
+      "name": "Кириллическая палочка",
+      "note": "Буква Ӏ используется в чеченском алфавите. Сравните её с латинской I."
+    }
   },
   {
     "letter": "I",
     "script": "Latin",
     "name": "Latin capital letter I",
-    "note": "This letter can look like Ӏ in some fonts. Each has its own code point."
+    "note": "This letter can look like Ӏ in some fonts. Each has its own code point.",
+    "lang": "en",
+    "ru": {
+      "name": "Латинская прописная I",
+      "note": "Латинская буква I похожа на кириллическую палочку Ӏ. У них разные коды."
+    }
   },
   {
     "letter": "А",
     "script": "Cyrillic",
     "name": "Cyrillic capital letter A",
-    "note": "Compare this letter with its Latin lookalike. The shapes match in many fonts."
+    "note": "Compare this letter with its Latin lookalike. The shapes match in many fonts.",
+    "lang": "ru",
+    "ru": {
+      "name": "Кириллическая прописная А",
+      "note": "Сравните с латинской A. Начертание одинаковое, коды разные."
+    }
   },
   {
     "letter": "A",
     "script": "Latin",
     "name": "Latin capital letter A",
-    "note": "This is the first letter of the Latin alphabet. Its code point is 65 in decimal."
+    "note": "This is the first letter of the Latin alphabet. Its code point is 65 in decimal.",
+    "lang": "en",
+    "ru": {
+      "name": "Латинская прописная A",
+      "note": "Первая буква английского алфавита. Её десятичный код равен 65."
+    }
+  },
+  {
+    "letter": "ع",
+    "script": "Arabic",
+    "name": "Arabic letter ain",
+    "note": "Arabic runs from right to left. The shape of ع depends on the letters beside it.",
+    "lang": "ar",
+    "ru": {
+      "name": "Арабская буква айн",
+      "note": "По-арабски пишут справа налево. Форма буквы ع зависит от соседних букв."
+    }
   }
 ]

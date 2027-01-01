@@ -56,7 +56,8 @@
     "test:browser": "node tests/browser.mjs",
     "test:release": "node --test tests/release.test.js",
     "check": "node scripts/check.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "build:demo": "node scripts/demo.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"
