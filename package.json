@@ -1,20 +1,66 @@
 {
   "name": "empireabat-core",
-  "version": "0.1.0",
-  "description": "Serve a small offline lesson on IPv4 loopback from an explicit list of local files.",
-  "private": true,
+  "version": "0.2.0",
+  "description": "Run multilingual interactive lessons on IPv4 loopback with an explicit file list and no runtime dependencies.",
   "license": "MIT",
   "author": "ceniLuis1790",
-  "main": "src/server.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ceniLuis1790/EmpireAbat-Core.git"
+  },
+  "homepage": "https://github.com/ceniLuis1790/EmpireAbat-Core#readme",
+  "bugs": {
+    "url": "https://github.com/ceniLuis1790/EmpireAbat-Core/issues"
+  },
+  "keywords": [
+    "education",
+    "offline",
+    "unicode",
+    "loopback",
+    "lessons"
+  ],
   "type": "commonjs",
-  "engines": { "node": ">=22" },
+  "main": "./src/server.js",
+  "exports": {
+    ".": "./src/server.js",
+    "./src/server.js": "./src/server.js",
+    "./examples/start.js": "./examples/start.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "empireabat-core": "bin/empireabat-core.js"
+  },
+  "files": [
+    "bin/empireabat-core.js",
+    "src/files.js",
+    "src/server.js",
+    "examples/start.js",
+    "examples/site/index.html",
+    "examples/site/lesson.css",
+    "examples/site/lesson.js",
+    "examples/site/Буквы-Ӏ.json",
+    "AUTHORS.md",
+    "README.ru.md",
+    "SECURITY.md",
+    "docs/API.md",
+    "docs/INSTALL.md",
+    "docs/INTEGRATION.md",
+    "docs/LESSONS.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
-    "start": "node examples/start.js",
-    "test": "node --test tests/core.test.js",
+    "start": "node bin/empireabat-core.js",
+    "test": "node --test tests/core.test.js tests/cli.test.js tests/media.test.js",
     "test:browser": "node tests/browser.mjs",
-    "test:release": "node --test tests/release.test.js",
+    "test:release": "node --test tests/release.test.js tests/package.test.js",
     "check": "node scripts/check.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "build:demo": "node scripts/demo.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"

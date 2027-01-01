@@ -3,16 +3,22 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chromium } from "playwright";
+import fs from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { chromium, firefox, webkit } from "playwright";
 import lesson from "../examples/start.js";
 import { listenLesson } from "../src/server.js";
 
-test("local lesson in Chromium", { timeout: 60_000 }, async t => {
+const engine = process.env.PLAYWRIGHT_BROWSER || "chromium";
+const browserType = { chromium, firefox, webkit }[engine];
+assert.ok(browserType?.launch, "Select chromium, firefox or webkit");
+
+test("local lesson in " + engine, { timeout: 60_000 }, async t => {
   const server = await listenLesson({ ...lesson, port: 0 });
   t.after(() => server.close());
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({
-    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+  const browser = await browserType.launch({
+    executablePath: engine === "chromium" ? process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH : undefined
   });
   t.after(() => browser.close());
   const context = await browser.newContext({ hasTouch: true, serviceWorkers: "block" });
@@ -93,6 +99,39 @@ test("local lesson in Chromium", { timeout: 60_000 }, async t => {
     }
   });
 
+  await t.test("switch languages without losing answers and keep controls reachable", async () => {
+    await button("Arabic letter ain").tap();
+    assert.equal(await page.locator("#point").textContent(), "U+0639");
+    await button("Show answer").press("Enter");
+    const switcher = page.locator("#language");
+    assert.ok((await switcher.getAttribute("aria-label")).startsWith((await switcher.innerText()).trim()));
+    await button("RU — переключить на русский").click();
+    assert.ok((await switcher.getAttribute("aria-label")).startsWith((await switcher.innerText()).trim()));
+    assert.equal(await page.locator("html").getAttribute("lang"), "ru");
+    assert.equal(await button("Арабская буква айн").getAttribute("aria-pressed"), "true");
+    assert.equal(await button("Скрыть ответ").getAttribute("aria-expanded"), "true");
+    assert.match(await page.locator("#feedback").textContent(), /Верно/);
+    for (const width of [320, 390, 710, 711, 880, 881, 1050, 1051, 1280]) {
+      await page.setViewportSize({ width, height: 720 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width));
+      const small = await page.locator("button:visible").evaluateAll(nodes =>
+        nodes.filter(node => node.offsetWidth < 44 || node.offsetHeight < 44).map(node => node.outerHTML));
+      assert.deepEqual(small, [], "touch target below 44px at " + width);
+    }
+    await button("EN — Switch to English").press("Enter");
+    assert.equal(await button("Hide answer").getAttribute("aria-expanded"), "true");
+    assert.equal(await page.locator(".static-message").isVisible(), false);
+  });
+
+  await t.test("recover locally after invalid character data", async () => {
+    await page.route(dataURL, route => route.fulfill({ json: [] }), { times: 1 });
+    await page.reload();
+    await button("Try again").press("Enter");
+    await button("Cyrillic letter palochka").waitFor();
+    assert.equal(await page.locator("#point").textContent(), "U+04C0");
+    assert.equal(await page.locator("#letters button:focus").count(), 1);
+  });
+
   await t.test("display HTML and script in lesson data as literal text", async () => {
     const text = '<b id="probe">Ӏ</b><script>window.lessonProbe = true</script>';
     // Replace only the example data response, leaving the server files unchanged.
@@ -107,4 +146,48 @@ test("local lesson in Chromium", { timeout: 60_000 }, async t => {
   assert.deepEqual(errors, []);
   assert.deepEqual(await context.cookies(), []);
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+});
+
+test("static Pages directory works under a subpath without any Node backend", async t => {
+  execFileSync(process.execPath, ["scripts/demo.mjs"]);
+  const directory = new URL("../dist/pages/", import.meta.url);
+  assert.deepEqual((await fs.readdir(directory)).sort(), [...lesson.files].sort());
+  const browser = await browserType.launch({
+    executablePath: engine === "chromium" ? process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH : undefined
+  });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ serviceWorkers: "block", viewport: { width: 375, height: 760 } });
+  page.setDefaultTimeout(5000);
+  const base = "https://example.invalid/EmpireAbat-Core/";
+  const served = new Set();
+  const unexpected = [];
+  page.on("pageerror", e => unexpected.push(e.message));
+  // Fulfil only these four static paths in memory. No real hostname is contacted.
+  await page.route("**/*", async route => {
+    const url = route.request().url();
+    const file = decodeURIComponent(url.slice(base.length)) || "index.html";
+    if (!url.startsWith(base) || !lesson.files.includes(file)) {
+      unexpected.push(url);
+      return route.abort();
+    }
+    served.add(file);
+    const type = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json" };
+    await route.fulfill({
+      body: await fs.readFile(new URL(file, directory)),
+      contentType: type[file.split(".").pop()] + "; charset=utf-8"
+    });
+  });
+  await page.goto(base);
+  await page.getByRole("button", { name: "Arabic letter ain" }).click();
+  assert.match(await page.locator(".static-message").innerText(), /static preview/);
+  assert.equal(await page.locator(".static-message").isVisible(), true);
+  await page.locator("#reveal").click();
+  assert.ok(await page.locator("#answer").isVisible());
+  await page.locator("[data-correct]").click();
+  assert.match(await page.locator("#feedback").innerText(), /Correct/);
+  await page.locator("#language").click();
+  assert.match(await page.locator(".static-message").innerText(), /статическая/);
+  assert.equal(await page.locator("#point").innerText(), "U+0639");
+  assert.deepEqual(served, new Set(lesson.files));
+  assert.deepEqual(unexpected, []);
 });

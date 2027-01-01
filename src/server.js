@@ -8,67 +8,20 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { once } = require("node:events");
 
+const { copyManifest, locateAsset, validName } = require("./files.js");
+
 const HOST = "127.0.0.1";
-const mediaTypes = new Map(Object.entries({
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8",
-  ".json": "application/json",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".gif": "image/gif",
-  ".webp": "image/webp",
-  ".mp3": "audio/mpeg",
-  ".ogg": "audio/ogg",
-  ".wav": "audio/wav",
-  ".webm": "video/webm",
-  ".mp4": "video/mp4",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2"
-}));
-
-function validName(name) {
-  // Keep the manifest portable across POSIX and Windows filesystems.
-  return typeof name === "string" && name.isWellFormed() &&
-    !/[\\:?#*<>"|\x00-\x1f\x7f]/.test(name) &&
-    name.split("/").every(part => part && !part.startsWith(".") &&
-      !/[. ]$/.test(part) && !/^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])([.]|$)/i.test(part));
-}
-
-function copyManifest(files) {
-  if (!Array.isArray(files) && !(files instanceof Map)) throw new TypeError("Expected a file list or Map");
-  const result = new Map();
-  for (const entry of files) {
-    const pair = Array.isArray(entry);
-    const name = pair ? entry[0] : entry;
-    if (!validName(name) || result.has(name)) throw new Error("Invalid manifest path or duplicate");
-    const type = pair ? entry[1] : mediaTypes.get(path.extname(name).toLowerCase());
-    if (typeof type !== "string" || !type.trim()) throw new TypeError("Supply a MIME type for this file");
-    http.validateHeaderValue("Content-Type", type);
-    result.set(name, type);
-  }
-  return result;
-}
-
-// Keep the lesson tree trusted and read-only while serving. A path check
-// cannot isolate a directory that another process can replace concurrently.
-async function readAsset(root, name) {
-  let file = root;
-  const segments = name.split("/");
-  for (let i = 0; i < segments.length; i++) {
-    file = path.join(file, segments[i]);
-    const info = await fs.lstat(file);
-    if (info.isSymbolicLink()) return null;
-    if (i < segments.length - 1) {
-      if (!info.isDirectory()) return null;
-    } else if (!info.isFile() || info.nlink !== 1) {
-      return null;
-    }
-  }
-  return fs.readFile(file);
+// Support a single byte range for seeking in small audio and video clips.
+// No validators are issued. Fall back to the full file for conditional,
+// multipart, malformed or unsupported ranges (RFC 9110, section 14).
+function mediaRange(req, type, size) {
+  if (req.method !== "GET" || req.headers["if-range"] !== undefined ||
+      !/^(?:audio|video)\//i.test(type)) return null;
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(req.headers.range || "");
+  if (!match || (!match[1] && !match[2])) return null;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  return { start, end };
 }
 
 class LessonServer extends http.Server {
@@ -84,10 +37,11 @@ class LessonServer extends http.Server {
 }
 
 function createStaticServer({ root, files, scriptHashes = [], resolveType = type => type }) {
-  if (typeof root !== "string" || !root) throw new TypeError("Specify a lesson directory");
+  if (typeof root !== "string" || !root || root.includes("\0")) throw new TypeError("Specify a lesson directory");
   if (typeof resolveType !== "function") throw new TypeError("Invalid type resolver");
   root = path.resolve(root);
   const manifest = copyManifest(files);
+  if (!Array.isArray(scriptHashes)) throw new TypeError("Expected a list of inline script hashes");
   const sources = scriptHashes.map(hash => {
     if (typeof hash !== "string" || !/^sha256-[a-zA-Z0-9+/]{43}=$/.test(hash)) {
       throw new Error("Invalid inline script hash");
@@ -116,6 +70,7 @@ function createStaticServer({ root, files, scriptHashes = [], resolveType = type
       res.end(http.STATUS_CODES[status]);
     }
 
+    if (req.headersDistinct.host?.length !== 1) return error(400);
     const port = req.socket.localPort;
     if (req.headers.host !== HOST + ":" + port && !(port === 80 && req.headers.host === HOST)) {
       return error(403);
@@ -137,14 +92,26 @@ function createStaticServer({ root, files, scriptHashes = [], resolveType = type
     if (!manifest.has(name)) return error(404);
 
     try {
-      const info = await fs.lstat(root);
-      if (!info.isDirectory() || info.isSymbolicLink()) return error(404);
-      const data = await readAsset(root, name);
-      if (!data) return error(404);
+      const file = await locateAsset(root, name);
+      if (!file) return error(404);
+      const data = await fs.readFile(file);
       const type = resolveType(manifest.get(name), data);
+      if (typeof type !== "string" || !type.trim()) return error(404);
       http.validateHeaderValue("Content-Type", type);
-      res.writeHead(200, { "Content-Type": type, "Content-Length": data.length });
-      res.end(req.method === "HEAD" ? undefined : data);
+      if (/^(?:audio|video)\//i.test(type)) res.setHeader("Accept-Ranges", "bytes");
+      const range = mediaRange(req, type, data.length);
+      let body = data;
+      if (range) {
+        const { start, end } = range;
+        if (start > end) {
+          res.setHeader("Content-Range", "bytes */" + data.length);
+          return error(416);
+        }
+        res.setHeader("Content-Range", "bytes " + start + "-" + end + "/" + data.length);
+        body = data.subarray(start, end + 1);
+      }
+      res.writeHead(range ? 206 : 200, { "Content-Type": type, "Content-Length": body.length });
+      res.end(req.method === "HEAD" ? undefined : body);
     } catch {
       error(404);
     }

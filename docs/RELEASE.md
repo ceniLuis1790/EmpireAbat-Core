@@ -1,8 +1,10 @@
-# Release verification
+# Release verification · Подготовка выпуска
 
-Build on Linux with Node 24, GNU tar, gzip, Info-ZIP zip and unzip.
-Use a fresh checkout of the intended commit. Run the server tests first,
-then the [browser and development checks](../CONTRIBUTING.md).
+## Build and inspect
+
+Use a clean Linux checkout of the intended commit, Node 24 with npm,
+GNU tar, gzip, Info-ZIP zip and unzip, and a UTF-8 locale. Run the
+[development checks](TESTING.md) first. Then run
 
 ```sh
 npm run check
@@ -11,27 +13,57 @@ npm run release
 (cd dist && sha256sum --check SHA256SUMS)
 ```
 
-The [allowlist](../scripts/release-files.txt) records every approved path.
-Review the diff, licensing and actual bytes before updating it. The list
-includes code, tests, demo files, release scripts, CI, project documentation
-and MIT. It excludes dependencies, browser binaries, user lessons and build
-output. Review the history with Gitleaks and confirm all CI jobs for the
-exact commit. Do not tag an unrelated repository.
+The [source inventory](../scripts/release-files.txt) is reviewed separately
+from the exact [npm files](../tests/package.test.js). The source archives
+carry documentation, CI, tests and tooling. npm includes the CLI, runtime,
+examples, selected guides and notices. No user lessons, private reports,
+credentials or browser binaries belong in either format.
 
-The builder stages reviewed bytes with a fixed timestamp and file mode,
-orders paths, fixes tar ownership and enables UTF-8 ZIP names. The test
-compares every extracted file and runs the standalone tests with no Git or
-node_modules. A second build in each extracted tree must yield identical
-archives and checksums. Compare with the same packaging toolchain. Different
-compression tools or versions may produce different bytes.
+The [builder](../scripts/release.mjs) stages approved text files with fixed
+timestamps and modes, builds a sorted tar with fixed ownership, fixes ZIP
+time and UTF-8 flags and runs npm pack offline without lifecycle scripts.
+[Rebuild tests](../tests/release.test.js) extract both source formats,
+compare every file, run the original server and new CLI and media tests,
+then rebuild all three archives and compare bytes. Pin the toolchain for
+comparisons. Different versions of npm or compression utilities may differ.
 
-Use the version in package.json for the tag. Publish the release notes from
-[the changelog](../CHANGELOG.md). When uploading local builds, include both
-archives and SHA256SUMS and check the downloaded bytes against the originals.
+## Release gate
 
-Version [0.1.0](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0)
-uses GitHub's automatic source archives. Verify the tree of each download
-against the release commit and record measured hashes in the notes separately
-for tag downloads, commit downloads and local builds. Compression and root
-directory names vary by source. GitHub may regenerate its archives. There is
-no npm publication. Follow the [current installation guide](INSTALL.md).
+1. Review the diff, licensing and release list. Inspect Gitleaks results,
+   the dependency audit and CodeQL. Confirm all required GitHub checks and
+   resolved discussions for the current PR head. Preserve branch protection.
+2. Get explicit owner permission before merging. Rebuild and verify from the
+   actual reviewed main commit before proposing a tag. Do not tag an old PR
+   head. Stop for unresolved security or packaging failures.
+3. For an approved GitHub release use the version in package.json, the
+   [bilingual notes](RELEASE-NOTES-0.2.0.md), the ZIP, TAR.GZ, npm tarball
+   and SHA256SUMS. Upload only reviewed artifacts. Re-download each one
+   and compare bytes. Automatic source archives have other names and hashes.
+4. npm publication needs separate confirmation, a current name and ownership
+   check, and the maintainer’s authenticated npm session with 2FA intact.
+   Publish only the already verified tarball to the official registry.
+   Verify the public version, integrity value, clean install, CLI and removal
+   before changing the registry status in the README. Never share credentials.
+5. A [static site](INTEGRATION.md#static-demo) needs separate approval.
+   No publishing or deployment is triggered by the build.
+
+Version [0.1.0](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0) uses GitHub's automatic
+source downloads. Compare the corresponding hash block in the release notes.
+It has no attached SHA256SUMS. See [installation](INSTALL.md).
+
+## По-русски
+
+Собирайте из чистой копии конкретного коммита в Linux с Node.js 24,
+npm, GNU tar, gzip, zip и unzip. Проверьте перечень исходников, более
+узкий состав npm, лицензию, тесты, Gitleaks, npm audit и CodeQL.
+Команды выше собирают ZIP, TAR.GZ, npm-пакет и SHA256SUMS. Извлечение
+обоих исходных архивов и повторная сборка должны дать те же байты
+в одинаковой среде.
+
+Дождитесь обязательных проверок и разрешения обсуждений. Перед слиянием
+нужно согласие владельца. После слияния повторите проверку на фактическом
+коммите main. Не создавайте тег и релиз без подтверждения. Проверяйте
+скачанные файлы, отличайте их от автоматических архивов GitHub.
+Первая публикация в npm требует отдельного решения, проверки имени,
+прав и действующей двухфакторной аутентификации. Не передавайте токены.
+Для публикации сайта также требуется согласие. Сборка ничего не публикует.

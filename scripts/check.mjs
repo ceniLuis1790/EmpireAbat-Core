@@ -19,7 +19,8 @@ for (const name of inventory) {
   assert.doesNotMatch(text, /\r|\t| +$/m, name + " must use LF, spaces and no trailing whitespace");
   if (name.endsWith(".json")) JSON.parse(text);
   if (/\.m?js$/.test(name)) {
-    assert.match(text, /^\/\/ SPDX-FileCopyrightText: 2026 ceniLuis1790\n\/\/ SPDX-License-Identifier: MIT\n/);
+    if (name.startsWith("bin/")) assert.ok(text.startsWith("#!/usr/bin/env node\n"));
+    assert.match(text.replace(/^#!\/usr\/bin\/env node\n/, ""), /^\/\/ SPDX-FileCopyrightText: 2026 ceniLuis1790\n\/\/ SPDX-License-Identifier: MIT\n/);
     execFileSync(process.execPath, ["--check", file]);
   }
   if (name.endsWith(".md")) {
