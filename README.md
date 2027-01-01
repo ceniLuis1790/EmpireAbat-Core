@@ -29,7 +29,7 @@ No package install or build is required. This command works with v0.1.0 too. The
 
 ## Who uses this and why it matters
 
-The only confirmed use of the standalone server is the [example lesson maintained here](examples/start.js). The [first release](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0) includes three activities. Learners can compare letters, reveal an answer and retry a quiz without a connection. [Browser tests](tests/browser.mjs) exercise these interactions. The [EmpireAbat textbook](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/abat-web/server.js) uses its own earlier server. The [evidence log](docs/ADOPTION.md) records no verified independent deployments or learner counts. [ceniLuis1790](AUTHORS.md) maintains Core, reviews changes and decides what to release. If maintenance stops, changes in [Node.js or browsers](.github/workflows/checks.yml) could leave teachers without a tested way to run their lessons offline.
+The only confirmed use of the standalone server is the [example lesson maintained here](examples/start.js). The [first release](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0) includes three activities. Learners can compare letters, reveal an answer and retry a quiz without a connection. [Browser tests](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/tests/browser.mjs) exercise these interactions. The [EmpireAbat textbook](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/abat-web/server.js) uses its own earlier server. The [evidence log](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/ADOPTION.md) records no verified independent deployments or learner counts. [ceniLuis1790](AUTHORS.md) maintains Core, reviews changes and decides what to release. If maintenance stops, changes in [Node.js or browsers](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/.github/workflows/checks.yml) could leave teachers without a tested way to run their lessons offline.
 
 ## Examples and integration
 
@@ -44,11 +44,11 @@ The [integration guide](docs/INTEGRATION.md) shows how to embed the server in a 
 
 ## Report a bug
 
-Open [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) with the Core and Node versions, operating system, browser, minimal steps using invented content, expected result and actual result. For suspected vulnerabilities use the private channel in [SECURITY.md](SECURITY.md). For usability feedback, use the [trial guide](docs/FEEDBACK.md) and see [issue #3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
+Open [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) with the Core and Node versions, operating system, browser, minimal steps using invented content, expected result and actual result. For suspected vulnerabilities use the private channel in [SECURITY.md](SECURITY.md). For usability feedback, use the [trial guide](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/FEEDBACK.md) and see [issue #3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
 
 ## Maintainer
 
-[ceniLuis1790](AUTHORS.md) is the developer and primary maintainer. The [contribution process](CONTRIBUTING.md) covers bug review, testing and change review. The maintainer decides the [roadmap](ROADMAP.md) and approves [releases](docs/RELEASE.md).
+[ceniLuis1790](AUTHORS.md) is the developer and primary maintainer. The [contribution process](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/CONTRIBUTING.md) covers bug review, testing and change review. The maintainer decides the [roadmap](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/ROADMAP.md) and approves [releases](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/RELEASE.md).
 
 ## License
 
@@ -57,5 +57,5 @@ Open [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) wit
 ## Resources
 
 - [Russian README](README.ru.md) · [Installation and upgrades](docs/INSTALL.md) · [API reference](docs/API.md)
-- [Lesson guide](docs/LESSONS.md) · [Testing](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md)
-- [Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) · [Releases](https://github.com/ceniLuis1790/EmpireAbat-Core/releases) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [Lesson guide](docs/LESSONS.md) · [Testing](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/TESTING.md) · [Architecture](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/ARCHITECTURE.md)
+- [Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) · [Releases](https://github.com/ceniLuis1790/EmpireAbat-Core/releases) · [Contributing](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/CONTRIBUTING.md) · [Security](SECURITY.md)

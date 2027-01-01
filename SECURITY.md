@@ -34,7 +34,7 @@ long-term support or response-time promise.
 - Verify artifact origins and SHA-256 against the intended release.
   Runtime dependencies are limited to Node built-ins. Development tools
   are pinned in the lockfile. Use `npm ci --ignore-scripts` for development,
-  review dependency changes and run [release checks](docs/RELEASE.md).
+  review dependency changes and run [release checks](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/RELEASE.md).
   CI uses read-only repository permissions and pinned actions. Scan
   results do not guarantee the absence of vulnerabilities.
 

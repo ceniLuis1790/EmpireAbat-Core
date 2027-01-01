@@ -14,10 +14,10 @@ const pkg = require("../package.json");
 
 const root = path.resolve(__dirname, "..");
 const expected = [
-  "package.json", "README.md", "README.ru.md", "LICENSE", "SECURITY.md",
+  "package.json", "README.md", "README.ru.md", "LICENSE", "SECURITY.md", "AUTHORS.md",
   "bin/empireabat-core.js", "src/server.js", "src/files.js", "examples/start.js",
   "examples/site/index.html", "examples/site/lesson.css", "examples/site/lesson.js",
-  "examples/site/Буквы-Ӏ.json", "docs/API.md", "docs/INSTALL.md", "docs/INTEGRATION.md"
+  "examples/site/Буквы-Ӏ.json", "docs/API.md", "docs/INSTALL.md", "docs/INTEGRATION.md", "docs/LESSONS.md"
 ].sort();
 
 test("inspect, install, run and remove the offline npm artifact in a clean consumer",
@@ -43,6 +43,14 @@ test("inspect, install, run and remove the offline npm artifact in a clean consu
       const installed = path.join(installDir, file);
       assert.ok(fs.lstatSync(installed).isFile());
       assert.deepEqual(fs.readFileSync(installed), fs.readFileSync(path.join(root, file)), file);
+      if (file.endsWith(".md")) {
+        const text = fs.readFileSync(installed, "utf8");
+        for (const [, href] of text.matchAll(/\]\(([^)# ]+)/g)) {
+          if (href.startsWith("https://")) continue;
+          const linked = path.resolve(path.dirname(installed), decodeURIComponent(href));
+          assert.ok(expected.includes(path.relative(installDir, linked)), file + " links outside npm: " + href);
+        }
+      }
     }
     assert.deepEqual(JSON.parse(run(cwd, process.execPath, ["-e",
       'console.log(JSON.stringify(Object.keys(require("empireabat-core")).sort()))'])),

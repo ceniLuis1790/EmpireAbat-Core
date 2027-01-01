@@ -29,7 +29,7 @@ EmpireAbat Core запускает небольшой интерактивный
 
 ## Кто использует Core и почему это важно
 
-Единственное подтверждённое применение отдельного сервера — [пример урока в этом репозитории](examples/start.js). В [первый выпуск](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0) вошли три задания. Ученик может сравнивать буквы, открывать ответ и проходить викторину повторно без подключения к сети. Эти действия проверяют [браузерные тесты](tests/browser.mjs). В [учебнике «Абат»](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/abat-web/server.js) используется собственная более ранняя версия сервера. В [журнале наблюдений](docs/ADOPTION.md) нет подтверждений независимых внедрений и данных о числе учеников. [ceniLuis1790](AUTHORS.md) сопровождает Core, проверяет изменения и решает, что включить в выпуск. Если сопровождение прекратится, после обновления [Node.js или браузеров](.github/workflows/checks.yml) преподаватели могут остаться без проверенного способа запускать уроки офлайн.
+Единственное подтверждённое применение отдельного сервера — [пример урока в этом репозитории](examples/start.js). В [первый выпуск](https://github.com/ceniLuis1790/EmpireAbat-Core/releases/tag/v0.1.0) вошли три задания. Ученик может сравнивать буквы, открывать ответ и проходить викторину повторно без подключения к сети. Эти действия проверяют [браузерные тесты](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/tests/browser.mjs). В [учебнике «Абат»](https://github.com/ceniLuis1790/EmpireAbat/blob/b04aed703d1e5a5e5f409bfa37e96d321f524d68/abat-web/server.js) используется собственная более ранняя версия сервера. В [журнале наблюдений](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/ADOPTION.md) нет подтверждений независимых внедрений и данных о числе учеников. [ceniLuis1790](AUTHORS.md) сопровождает Core, проверяет изменения и решает, что включить в выпуск. Если сопровождение прекратится, после обновления [Node.js или браузеров](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/.github/workflows/checks.yml) преподаватели могут остаться без проверенного способа запускать уроки офлайн.
 
 ## Примеры и интеграция
 
@@ -44,11 +44,11 @@ node bin/empireabat-core.js --root lesson --file index.html --file show.js --fil
 
 ## Как сообщить об ошибке
 
-В [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) укажите версии Core и Node.js, операционную систему, браузер, минимальные шаги на вымышленных данных, ожидаемый и фактический результат. О возможной уязвимости сообщите конфиденциально по [инструкции](SECURITY.md). Для отзыва используйте [анкету](docs/FEEDBACK.md). Оставить его можно в [обсуждении № 3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
+В [GitHub Issues](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) укажите версии Core и Node.js, операционную систему, браузер, минимальные шаги на вымышленных данных, ожидаемый и фактический результат. О возможной уязвимости сообщите конфиденциально по [инструкции](SECURITY.md). Для отзыва используйте [анкету](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/FEEDBACK.md). Оставить его можно в [обсуждении № 3](https://github.com/ceniLuis1790/EmpireAbat-Core/issues/3).
 
 ## Сопровождение
 
-[ceniLuis1790](AUTHORS.md) — разработчик и основной сопровождающий. [Порядок участия](CONTRIBUTING.md) описывает разбор ошибок, тестирование и проверку изменений. Сопровождающий определяет [направление развития](ROADMAP.md) и утверждает [выпуски](docs/RELEASE.md).
+[ceniLuis1790](AUTHORS.md) — разработчик и основной сопровождающий. [Порядок участия](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/CONTRIBUTING.md) описывает разбор ошибок, тестирование и проверку изменений. Сопровождающий определяет [направление развития](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/ROADMAP.md) и утверждает [выпуски](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/RELEASE.md).
 
 ## Лицензия
 
@@ -57,5 +57,5 @@ node bin/empireabat-core.js --root lesson --file index.html --file show.js --fil
 ## Ресурсы
 
 - [Английский README](README.md) · [Установка и обновление](docs/INSTALL.md) · [Справочник API](docs/API.md)
-- [Создание урока](docs/LESSONS.md) · [Тестирование](docs/TESTING.md) · [Архитектура](docs/ARCHITECTURE.md)
-- [Задачи](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) · [Релизы](https://github.com/ceniLuis1790/EmpireAbat-Core/releases) · [Участие](CONTRIBUTING.md) · [Безопасность](SECURITY.md)
+- [Создание урока](docs/LESSONS.md) · [Тестирование](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/TESTING.md) · [Архитектура](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/ARCHITECTURE.md)
+- [Задачи](https://github.com/ceniLuis1790/EmpireAbat-Core/issues) · [Релизы](https://github.com/ceniLuis1790/EmpireAbat-Core/releases) · [Участие](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/CONTRIBUTING.md) · [Безопасность](SECURITY.md)

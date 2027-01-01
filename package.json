@@ -39,11 +39,13 @@
     "examples/site/lesson.css",
     "examples/site/lesson.js",
     "examples/site/Буквы-Ӏ.json",
+    "AUTHORS.md",
     "README.ru.md",
     "SECURITY.md",
     "docs/API.md",
     "docs/INSTALL.md",
-    "docs/INTEGRATION.md"
+    "docs/INTEGRATION.md",
+    "docs/LESSONS.md"
   ],
   "engines": {
     "node": ">=22"

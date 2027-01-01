@@ -66,7 +66,7 @@ subpath. The page labels itself as a static preview. No Core listener runs
 in a visitor's browser. The hosting provider controls its headers and may
 keep normal access logs.
 
-Verify the static build locally with the [browser suite](TESTING.md).
+Verify the static build locally with the [browser suite](https://github.com/ceniLuis1790/EmpireAbat-Core/blob/ed76e233d47f42b768cf0ef1012a6438c52a0f15/docs/TESTING.md).
 For a manual preview after building, use
 
 ```sh
