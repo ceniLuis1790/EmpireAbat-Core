@@ -188,6 +188,17 @@ test("static Pages directory works under a subpath without any Node backend", as
   await page.locator("#language").click();
   assert.match(await page.locator(".static-message").innerText(), /статическая/);
   assert.equal(await page.locator("#point").innerText(), "U+0639");
+  assert.match(await page.locator("#mission").innerText(), /чеченск/);
+  await page.locator("#compare-link").click();
+  assert.equal(await page.locator("#point").innerText(), "U+04C0");
+  await page.locator("#letters button").nth(1).click();
+  assert.equal(await page.locator("#point").innerText(), "U+0049");
+  assert.match(await page.locator("#start code").innerText(), /4173/);
+  assert.match(await page.locator("#npm-link").getAttribute("href"), /^https:\/\/(docs|www)\.npmjs\.com\//);
+  for (const width of [320, 390, 710, 711, 880, 1050, 1051, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
   assert.deepEqual(served, new Set(lesson.files));
   assert.deepEqual(unexpected, []);
 });

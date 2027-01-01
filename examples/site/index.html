@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="description" content="Try three multilingual activities and run them locally with EmpireAbat Core.">
     <title>Meet Unicode · EmpireAbat Core</title>
     <link rel="icon" href="data:,">
@@ -41,7 +42,7 @@
     <main class="wrap" id="top">
       <div class="intro">
         <div>
-          <p class="eyebrow"><span data-ru="Демонстрация">Interactive demo</span><span class="version">v0.2.0</span></p>
+          <p class="eyebrow"><span data-ru="Демонстрация">Interactive demo</span><span class="version">Core v0.2.0</span></p>
           <h1 data-ru="Знакомство с Юникодом">Meet Unicode</h1>
           <p class="lead" data-ru="Как компьютер различает похожие буквы? Попробуйте три задания. С EmpireAbat Core их можно запускать без интернета.">How does a computer tell lookalike letters apart? Try three activities you can run offline with EmpireAbat Core.</p>
           <p class="static-message" hidden data-ru="Здесь открыта статическая копия урока. Сервер Core на этой странице не запущен.">This is a static preview of the lesson. The Core server is not running on this page.</p>
@@ -128,6 +129,17 @@
         </section>
       </div>
       <noscript>Enable JavaScript to try the activities. Для заданий нужен JavaScript.</noscript>
+      <div id="mission">
+        <div>
+          <h2 data-ru="Родной язык вдали от дома">A home language, wherever you live</h2>
+          <p data-ru="Частным преподавателям и семьям чеченской диаспоры бывает трудно заниматься вместе. Наша цель — помочь им сохранить родной язык. Учитель может передать урок семье, а ребёнок повторит его без интернета. Так же можно подготовить занятия на других языках.">A Chechen teacher and a family may live far apart. Our aim is to help families in the diaspora keep using their language. A tutor can share a lesson for a child to practise offline between classes. The same tools work for other languages too.</p>
+        </div>
+        <div class="compare">
+          <div class="pair" aria-hidden="true"><span lang="ce">кӀ</span><span lang="ce">хь</span></div>
+          <p data-ru="В чеченских сочетаниях кӀ и хь важен каждый знак. В кӀ стоит кириллическая Ӏ. Найдите её и сравните с латинской I.">Every character matters in the Chechen letter combinations кӀ and хь. The second character in кӀ is Cyrillic Ӏ. Compare it with Latin I.</p>
+          <a id="compare-link" href="#lab"><span data-ru="Сравнить Ӏ и I">Compare Ӏ and I</span> <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
       <div id="start">
         <div>
           <h2 data-ru="Запуск на компьютере">Run it locally</h2>
@@ -138,8 +150,12 @@
           </div>
         </div>
         <div>
-          <pre><code>node examples/start.js</code></pre>
+          <pre><code>node bin/empireabat-core.js --port 4173</code></pre>
           <p data-ru="Откройте напечатанный адрес в браузере на этом же устройстве. Для остановки нажмите Ctrl+C.">Open the printed address in a browser on the same device. Press Ctrl+C to stop.</p>
+          <div class="links">
+            <a href="https://github.com/ceniLuis1790/EmpireAbat-Core/releases/download/v0.2.0/empireabat-core-0.2.0.tgz" data-ru="Локальный пакет npm (.tgz)">Local npm package (.tgz)</a>
+            <a id="npm-link" href="https://docs.npmjs.com/cli/commands/npm-install/" data-ru="Справка npm">npm install guide</a>
+          </div>
         </div>
       </div>
     </main>
